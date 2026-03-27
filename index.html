@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>StudyVault Zenith Pro — Islamic Edition</title>
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Pro-Grade Urdu/Arabic Calligraphy & Study Tool for Sadesa — 100% Offline">
+
+    <!-- Google Fonts: Urdu + Calligraphy + Refined Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Scheherazade+New:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&family=Cinzel:wght@400;700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+    /* ============================================================
+       THEME VARIABLES — 11 DEEP THEMES
+       ============================================================ */
+    :root {
+        --accent: #0A84FF; --accent-glow: rgba(10,132,255,0.35);
+        --txt: #1d1d1f; --txt-m: #86868b;
+        --surf: rgba(255,255,255,0.82); --surf-h: rgba(0,0,0,0.05);
+        --bdr: rgba(0,0,0,0.09); --shd: 0 12px 36px rgba(0,0,0,0.06);
+        --bg: #f0f0f5; --bg2: #e4e4ec;
+        --card: rgba(255,255,255,0.9);
+        --islamic-star: rgba(10,132,255,0.12);
+    }
+    [data-theme="dark"] {
+        --accent:#0A84FF; --accent-glow:rgba(10,132,255,0.4);
+        --txt:#f5f5f7; --txt-m:#a1a1a6;
+        --surf:rgba(28,28,32,0.82); --surf-h:rgba(255,255,255,0.07);
+        --bdr:rgba(255,255,255,0.1); --shd:0 12px 40px rgba(0,0,0,0.55);
+        --bg:#000000; --bg2:#0d0d0d; --card:rgba(22,22,28,0.9);
+        --islamic-star:rgba(10,132,255,0.15);
+    }
+    [data-theme="light"] {
+        --accent:#0055d4; --accent-glow:rgba(0,85,212,0.3);
+        --txt:#111111; --txt-m:#666666;
+        --surf:rgba(255,255,255,0.92); --surf-h:rgba(0,0,0,0.04);
+        --bdr:rgba(0,0,0,0.1); --bg:#ffffff; --bg2:#f3f4f6;
+        --card:rgba(255,255,255,0.98); --islamic-star:rgba(0,85,212,0.1);
+    }
+    [data-theme="sepia"] {
+        --accent:#c2540a; --accent-glow:rgba(194,84,10,0.35);
+        --txt:#3a2a1a; --txt-m:#7a6255;
+        --surf:rgba(253,244,220,0.9); --surf-h:rgba(0,0,0,0.04);
+        --bdr:rgba(0,0,0,0.08); --bg:#f5e8c8; --bg2:#eeddb5;
+        --card:rgba(253,244,220,0.98); --islamic-star:rgba(194,84,10,0.1);
+    }
+    [data-theme="midnight"] {
+        --accent:#a855f7; --accent-glow:rgba(168,85,247,0.4);
+        --txt:#f8fafc; --txt-m:#94a3b8;
+        --surf:rgba(15,23,42,0.85); --surf-h:rgba(30,41,59,0.8);
+        --bdr:rgba(255,255,255,0.08); --bg:#020617; --bg2:#0c1322;
+        --card:rgba(15,23,42,0.95); --islamic-star:rgba(168,85,247,0.15);
+    }
+    [data-theme="forest"] {
+        --accent:#10b981; --accent-glow:rgba(16,185,129,0.4);
+        --txt:#ecfdf5; --txt-m:#6ee7b7;
+        --surf:rgba(6,78,59,0.85); --surf-h:rgba(4,120,87,0.8);
+        --bdr:rgba(255,255,255,0.08); --bg:#022c22; --bg2:#041a14;
+        --card:rgba(6,78,59,0.95); --islamic-star:rgba(16,185,129,0.15);
+    }
+    [data-theme="oled"] {
+        --accent:#f43f5e; --accent-glow:rgba(244,63,94,0.4);
+        --txt:#ffffff; --txt-m:#737373;
+        --surf:rgba(10,10,10,0.97); --surf-h:rgba(22,22,22,1);
+        --bdr:rgba(255,255,255,0.08); --bg:#000000; --bg2:#080808;
+        --card:rgba(12,12,12,0.99); --islamic-star:rgba(244,63,94,0.12);
+    }
+    [data-theme="crimson"] {
+        --accent:#e11d48; --accent-glow:rgba(225,29,72,0.4);
+        --txt:#fff1f2; --txt-m:#fda4af;
+        --surf:rgba(76,5,25,0.85); --surf-h:rgba(100,10,35,0.8);
+        --bdr:rgba(225,29,72,0.2); --bg:#22030d; --bg2:#180209;
+        --card:rgba(60,5,20,0.95); --islamic-star:rgba(225,29,72,0.15);
+    }
+    [data-theme="ocean"] {
+        --accent:#0ea5e9; --accent-glow:rgba(14,165,233,0.4);
+        --txt:#f0f9ff; --txt-m:#7dd3fc;
+        --surf:rgba(8,47,73,0.85); --surf-h:rgba(12,65,100,0.8);
+        --bdr:rgba(14,165,233,0.2); --bg:#041c2c; --bg2:#021018;
+        --card:rgba(8,47,73,0.95); --islamic-star:rgba(14,165,233,0.15);
+    }
+    [data-theme="sunset"] {
+        --accent:#f97316; --accent-glow:rgba(249,115,22,0.4);
+        --txt:#fff7ed; --txt-m:#fdba74;
+        --surf:rgba(67,20,7,0.85); --surf-h:rgba(90,28,10,0.8);
+        --bdr:rgba(249,115,22,0.2); --bg:#2a0a03; --bg2:#1a0502;
+        --card:rgba(60,18,6,0.95); --islamic-star:rgba(249,115,22,0.15);
+    }
+    [data-theme="amethyst"] {
+        --accent:#d946ef; --accent-glow:rgba(217,70,239,0.4);
+        --txt:#faf5ff; --txt-m:#d8b4fe;
+        --surf:rgba(46,16,101,0.85); --surf-h:rgba(65,22,135,0.8);
+        --bdr:rgba(168,85,247,0.2); --bg:#17052e; --bg2:#0d0320;
+        --card:rgba(40,14,90,0.95); --islamic-star:rgba(217,70,239,0.15);
+    }
+    [data-theme="gray"] {
+        --accent:#3b82f6; --accent-glow:rgba(59,130,246,0.35);
+        --txt:#e4e4e7; --txt-m:#a1a1aa;
+        --surf:rgba(39,39,42,0.85); --surf-h:rgba(52,52,56,0.8);
+        --bdr:rgba(255,255,255,0.08); --bg:#18181b; --bg2:#0f0f12;
+        --card:rgba(32,32,35,0.95); --islamic-star:rgba(59,130,246,0.12);
+    }
+
+    /* ============================================================
+       GLOBAL RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+        font-family: 'Inter', -apple-system, sans-serif;
+        color: var(--txt); background: var(--bg);
+        height: 100vh; overflow: hidden;
+        transition: background 0.4s ease, color 0.4s ease;
+        background-image: var(--wp-overlay, none);
+    }
+
+    /* RTL Arabic/Urdu Mode */
+    html[dir="rtl"] body { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.4; }
+    html[dir="rtl"] input, html[dir="rtl"] textarea, html[dir="rtl"] select {
+        font-family: 'Noto Nastaliq Urdu', serif;
+    }
+
+    /* ============================================================
+       ISLAMIC GEOMETRIC PATTERN BACKGROUNDS
+       ============================================================ */
+    .wp-islamic-blue {
+        background-color: var(--bg) !important;
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%230A84FF' fill-opacity='0.07'%3E%3Cpath d='M40 0L48 8L56 0L56 8L64 16L56 16L56 24L64 32L56 32L48 24L40 32L32 24L24 32L16 32L24 24L24 16L16 16L16 8L24 0L32 8ZM40 80L48 72L56 80L56 72L64 64L56 64L56 56L64 48L56 48L48 56L40 48L32 56L24 48L16 48L24 56L24 64L16 64L16 72L24 80L32 72Z'/%3E%3C/g%3E%3C/svg%3E") !important;
+    }
+    .wp-islamic-gold {
+        background-color: var(--bg) !important;
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23d97706' fill-opacity='0.1'%3E%3Cpolygon points='30,2 35,20 55,20 40,32 45,50 30,38 15,50 20,32 5,20 25,20'/%3E%3C/g%3E%3C/svg%3E") !important;
+    }
+    .wp-geometric {
+        background-color: var(--bg) !important;
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Crect fill='none' width='56' height='100'/%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' stroke='%230A84FF' stroke-width='0.8' fill='none' opacity='0.12'/%3E%3Cpath d='M28 0L28 34L0 50' stroke='%230A84FF' stroke-width='0.8' fill='none' opacity='0.12'/%3E%3Cpath d='M56 50L28 34' stroke='%230A84FF' stroke-width='0.8' fill='none' opacity='0.12'/%3E%3C/svg%3E") !important;
+    }
+    .wp-aurora {
+        background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%) !important;
+        background-image: radial-gradient(ellipse at 20% 50%, var(--accent-glow) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(168,85,247,0.15) 0%, transparent 50%) !important;
+    }
+    .wp-monterey {
+        background: var(--bg) !important;
+        background-image: radial-gradient(circle at 15% 10%, rgba(255,100,100,0.18), transparent 40%), radial-gradient(circle at 85% 90%, rgba(168,85,247,0.18), transparent 40%), radial-gradient(circle at 50% 50%, var(--accent-glow) 0%, transparent 55%) !important;
+    }
+    .wp-solid { background-image: none !important; }
+
+    /* ============================================================
+       LAYOUT — PERFECT PUSH SIDEBAR
+       ============================================================ */
+    #app-wrapper { display: flex; width: 100vw; height: 100vh; overflow: hidden; }
+
+    #sidebar-container {
+        width: 270px; flex-shrink: 0;
+        background: var(--surf); backdrop-filter: blur(50px); -webkit-backdrop-filter: blur(50px);
+        border-right: 1px solid var(--bdr);
+        display: flex; flex-direction: column;
+        overflow: hidden; transition: width 0.38s cubic-bezier(0.25,0.1,0.25,1), opacity 0.3s ease;
+        z-index: 50;
+    }
+    html[dir="rtl"] #sidebar-container { border-right: none; border-left: 1px solid var(--bdr); }
+    #sidebar-container.closed { width: 0 !important; opacity: 0; border: none; }
+    #sidebar-container .sidebar-inner { width: 270px; min-width: 270px; height: 100%; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
+    
+    @media (max-width: 768px) {
+        #sidebar-container { position: fixed; top:0; bottom:0; left:0; width:270px !important; transform: translateX(-100%); transition: transform 0.38s cubic-bezier(0.25,0.1,0.25,1), opacity 0.3s; opacity: 1; box-shadow: none; }
+        html[dir="rtl"] #sidebar-container { left:auto; right:0; transform: translateX(100%); }
+        #sidebar-container.open { transform: translateX(0); box-shadow: 20px 0 60px rgba(0,0,0,0.6); }
+        html[dir="rtl"] #sidebar-container.open { box-shadow: -20px 0 60px rgba(0,0,0,0.6); }
+    }
+
+    #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 40; }
+    #overlay.open { display: block; }
+
+    #main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; transition: all 0.38s cubic-bezier(0.25,0.1,0.25,1); }
+
+    /* ============================================================
+       GLASS MORPHISM COMPONENTS
+       ============================================================ */
+    .glass {
+        background: var(--surf); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+        border: 1px solid var(--bdr); box-shadow: var(--shd);
+        transition: background 0.3s ease, border 0.3s ease;
+    }
+    .glass-card {
+        background: var(--card); border: 1px solid var(--bdr);
+        box-shadow: var(--shd); border-radius: 1.5rem;
+        transition: all 0.3s ease;
+    }
+    .glass-panel { background: rgba(0,0,0,0.04); border: 1px solid var(--bdr); border-radius: 1rem; }
+    html[data-theme="dark"] .glass-panel,
+    html[data-theme="midnight"] .glass-panel,
+    html[data-theme="forest"] .glass-panel,
+    html[data-theme="oled"] .glass-panel,
+    html[data-theme="crimson"] .glass-panel,
+    html[data-theme="ocean"] .glass-panel,
+    html[data-theme="sunset"] .glass-panel,
+    html[data-theme="amethyst"] .glass-panel { background: rgba(255,255,255,0.05); }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    .nav-btn {
+        width: 100%; text-align: left; padding: 11px 14px; border-radius: 12px;
+        font-weight: 600; font-size: 14px; color: var(--txt); opacity: 0.65;
+        transition: all 0.2s ease; display: flex; align-items: center; gap: 12px;
+        border: 1px solid transparent; margin-bottom: 3px; cursor: pointer;
+        background: none;
+    }
+    html[dir="rtl"] .nav-btn { text-align: right; }
+    .nav-btn:hover { background: var(--surf-h); opacity: 1; transform: translateX(3px); }
+    html[dir="rtl"] .nav-btn:hover { transform: translateX(-3px); }
+    .nav-btn.active {
+        opacity: 1; background: color-mix(in srgb, var(--accent) 15%, transparent);
+        color: var(--accent); font-weight: 800;
+        border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+        transform: scale(1.02);
+    }
+    .sub-btn {
+        width: 100%; text-align: left; padding: 8px 14px; border-radius: 10px;
+        font-size: 12.5px; font-weight: 600; opacity: 0.65; transition: all 0.2s;
+        display: flex; align-items: center; gap: 10px; cursor: pointer; margin-bottom: 2px;
+        background: none; border: none; color: var(--txt);
+    }
+    html[dir="rtl"] .sub-btn { text-align: right; }
+    .sub-btn:hover { background: var(--surf-h); opacity: 1; }
+    .sub-btn.active { 
+        background: color-mix(in srgb, var(--accent) 10%, transparent);
+        color: var(--txt); opacity: 1; font-weight: 700;
+        border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0;
+    }
+    html[dir="rtl"] .sub-btn.active { border-left: none; border-right: 3px solid var(--accent); border-radius: 10px 0 0 10px; }
+
+    /* ============================================================
+       VIEWS & ANIMATIONS
+       ============================================================ */
+    #views-wrapper { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--txt-m) transparent; }
+    #views-wrapper::-webkit-scrollbar { width: 5px; }
+    #views-wrapper::-webkit-scrollbar-thumb { background: var(--txt-m); border-radius: 10px; opacity: 0.3; }
+
+    .view-section { display: none; padding: 2rem 2.5rem 6rem; max-width: 100%; min-height: 100%; }
+    @media (max-width: 768px) { .view-section { padding: 1.25rem 1rem 6rem; } }
+    .view-section.active { display: block; animation: fadeIn 0.38s cubic-bezier(0.16,1,0.3,1); }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(14px) scale(0.99); } to { opacity:1; transform: none; } }
+
+    /* ============================================================
+       TYPOGRAPHY — CALLIGRAPHY ENGINE
+       ============================================================ */
+    .font-nastaliq { font-family: 'Noto Nastaliq Urdu', serif !important; line-height: 2.4 !important; }
+    .font-scheherazade { font-family: 'Scheherazade New', serif !important; line-height: 2.2 !important; }
+    .font-amiri { font-family: 'Amiri', serif !important; line-height: 2 !important; }
+    .font-calligraphy { font-family: 'Dancing Script', cursive !important; }
+    .font-cinzel { font-family: 'Cinzel', serif !important; }
+    .font-inter { font-family: 'Inter', sans-serif !important; }
+
+    /* ============================================================
+       CALLIGRAPHY PREVIEW CANVAS
+       ============================================================ */
+    #calli-preview {
+        width: 100%; border-radius: 1.5rem; border: 1px solid var(--bdr);
+        min-height: 280px; box-shadow: inset 0 2px 12px rgba(0,0,0,0.08);
+        transition: all 0.3s ease; padding: 2rem 2.5rem;
+        line-height: 2.5; font-size: 1.5rem; font-weight: 700;
+        outline: none; resize: vertical;
+        background: var(--card); color: var(--txt);
+    }
+    #calli-preview.paper-lined {
+        background-image: linear-gradient(var(--bdr) 1px, transparent 1px);
+        background-size: 100% 2.8rem;
+    }
+    #calli-preview.paper-parchment {
+        background: linear-gradient(135deg, #fdf6e3, #f5e9c8) !important;
+        color: #2d1a00 !important;
+        font-family: 'Noto Nastaliq Urdu', serif;
+        box-shadow: 4px 4px 20px rgba(0,0,0,0.2), inset 0 0 60px rgba(139,90,43,0.05);
+        border: 1px solid #d4b483;
+    }
+    #calli-preview.paper-grid {
+        background-image: linear-gradient(var(--bdr) 1px, transparent 1px), linear-gradient(90deg, var(--bdr) 1px, transparent 1px);
+        background-size: 2rem 2rem;
+    }
+    #calli-preview.calligraphy-mode { letter-spacing: 0.04em; }
+
+    /* ============================================================
+       PAPER ASSIGNMENT MODE (NOTES AREA)
+       ============================================================ */
+    .paper-mode {
+        background: #fdfbf7 !important; color: #1e293b !important;
+        background-image: linear-gradient(#e2e8f0 1px, transparent 1px) !important;
+        background-size: 100% 2.8rem !important; line-height: 2.8rem !important;
+        padding: 2rem 2.5rem !important; border-radius: 1.5rem !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.06) !important;
+    }
+    html[dir="rtl"] .paper-mode {
+        font-family: 'Noto Nastaliq Urdu', serif !important;
+        line-height: 4.2rem !important; background-size: 100% 4.2rem !important;
+        font-size: 1.35rem !important;
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn-primary {
+        background: var(--accent); color: #fff; border-radius: 1rem; font-weight: 800;
+        border: none; outline: none; cursor: pointer; transition: all 0.25s ease;
+        box-shadow: 0 8px 24px var(--accent-glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 12px 32px var(--accent-glow); }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-ghost {
+        background: var(--surf-h); color: var(--txt); border-radius: 1rem;
+        font-weight: 700; border: 1px solid var(--bdr); outline: none;
+        cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-ghost:hover { background: var(--surf); transform: translateY(-1px); }
+
+    /* ============================================================
+       FORM INPUTS
+       ============================================================ */
+    .inp {
+        background: var(--card); color: var(--txt); border: 1.5px solid var(--bdr);
+        border-radius: 0.875rem; padding: 0.75rem 1rem;
+        font-family: inherit; font-size: 1rem; font-weight: 500;
+        outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; width: 100%;
+    }
+    .inp:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    select.inp { cursor: pointer; }
+    
+    /* ============================================================
+       SLIDER CONTROL
+       ============================================================ */
+    input[type="range"] {
+        -webkit-appearance: none; width: 100%; height: 6px;
+        background: var(--bdr); border-radius: 10px; outline: none;
+        accent-color: var(--accent);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none; width: 18px; height: 18px;
+        background: var(--accent); border-radius: 50%; cursor: pointer;
+        box-shadow: 0 2px 8px var(--accent-glow);
+    }
+
+    /* ============================================================
+       TIMER
+       ============================================================ */
+    .progress-ring__circle { transition: stroke-dashoffset 1s linear; transform: rotate(-90deg); transform-origin: 50% 50%; }
+    .timer-breathing { animation: timerBreath 4s infinite ease-in-out; }
+    @keyframes timerBreath { 0%,100% { filter: drop-shadow(0 0 18px var(--accent-glow)); transform: scale(1); } 50% { filter: drop-shadow(0 0 45px var(--accent)); transform: scale(1.04); } }
+
+    /* ============================================================
+       3D FLASHCARDS
+       ============================================================ */
+    .flashcard { perspective: 1200px; height: 220px; cursor: pointer; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.65s cubic-bezier(0.4,0.2,0.2,1); transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .flashcard-front, .flashcard-back {
+        position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+        display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+        text-align: center; border-radius: 1.25rem; border: 1px solid var(--bdr);
+        background: var(--card); box-shadow: var(--shd);
+    }
+    .flashcard-back { transform: rotateY(180deg); border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+
+    /* ============================================================
+       CHART BARS
+       ============================================================ */
+    .chart-bar {
+        background: linear-gradient(to top, var(--accent), color-mix(in srgb, var(--accent) 60%, transparent));
+        border-radius: 8px 8px 4px 4px; width: 100%; transition: height 1s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    /* ============================================================
+       NEON STAT CARDS
+       ============================================================ */
+    .stat-card {
+        border-radius: 1.5rem; padding: 1.5rem 1.75rem;
+        background: var(--card); border: 1px solid var(--bdr);
+        box-shadow: var(--shd); transition: all 0.3s ease;
+    }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+
+    /* ============================================================
+       TOASTS
+       ============================================================ */
+    #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+    html[dir="rtl"] #toast-container { right: auto; left: 20px; }
+    .toast {
+        padding: 14px 22px; border-radius: 14px; font-weight: 700; color: white;
+        background: rgba(0,0,0,0.88); backdrop-filter: blur(20px);
+        animation: toastIn 0.4s cubic-bezier(0.16,1,0.3,1) forwards;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.12);
+        font-size: 14px; max-width: 320px;
+    }
+    @keyframes toastIn { from { transform: translateY(-25px); opacity:0; } to { transform: none; opacity:1; } }
+    .toast.fade-out { opacity: 0; transition: opacity 0.3s ease; }
+
+    /* ============================================================
+       MODAL
+       ============================================================ */
+    .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px);
+        z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal-box {
+        background: var(--card); border: 1px solid var(--bdr);
+        border-radius: 2rem; padding: 2.5rem; width: 100%; max-width: 520px;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.5); animation: modalIn 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    @keyframes modalIn { from { transform: scale(0.92) translateY(20px); opacity:0; } to { transform: none; opacity:1; } }
+
+    /* ============================================================
+       ISLAMIC DECORATIVE ELEMENTS
+       ============================================================ */
+    .islamic-divider {
+        display: flex; align-items: center; gap: 1rem; opacity: 0.3; margin: 1.5rem 0;
+    }
+    .islamic-divider::before, .islamic-divider::after {
+        content: ''; flex: 1; height: 1px; background: currentColor;
+    }
+    .islamic-star::before { content: '✦'; font-size: 1rem; }
+
+    /* ============================================================
+       CALLIGRAPHY WORKSPACE SPECIFIC
+       ============================================================ */
+    #calligraphy-workspace { max-width: 1100px; margin: 0 auto; }
+    .toolbar-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .tool-btn {
+        padding: 0.5rem 0.85rem; border-radius: 0.6rem; font-size: 0.75rem; font-weight: 700;
+        border: 1px solid var(--bdr); background: var(--card); color: var(--txt);
+        cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .tool-btn:hover, .tool-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+    .color-swatch {
+        width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent;
+        cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+    }
+    .color-swatch.active { border-color: white; transform: scale(1.2); box-shadow: 0 0 0 2px var(--accent); }
+
+    /* ============================================================
+       SETTINGS SECTION
+       ============================================================ */
+    .settings-section { margin-bottom: 2.5rem; }
+    .settings-label { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; color: var(--txt-m); margin-bottom: 1rem; display: block; }
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 0.6rem; }
+    .theme-btn {
+        padding: 0.6rem 0.5rem; border-radius: 0.75rem; font-size: 0.65rem; font-weight: 800;
+        text-align: center; cursor: pointer; border: 2px solid transparent;
+        transition: all 0.25s; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .theme-btn:hover { transform: scale(1.04); }
+    .theme-btn.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
+
+    .wp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 0.5rem; }
+    .wp-btn {
+        height: 55px; border-radius: 0.75rem; cursor: pointer; border: 2px solid transparent;
+        transition: all 0.25s; display: flex; align-items: center; justify-content: center;
+        font-size: 0.6rem; font-weight: 800; color: white;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.8); background-size: cover;
+    }
+    .wp-btn:hover { transform: scale(1.05); }
+    .wp-btn.active { border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+
+    /* Toggle Switch */
+    .toggle { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+        position: absolute; cursor: pointer; inset: 0; background: var(--bdr);
+        border-radius: 34px; transition: 0.3s;
+    }
+    .toggle-slider:before {
+        content: ''; position: absolute; height: 18px; width: 18px;
+        left: 3px; bottom: 3px; background: white; border-radius: 50%;
+        transition: 0.3s; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    input:checked + .toggle-slider { background: var(--accent); }
+    input:checked + .toggle-slider:before { transform: translateX(20px); }
+
+    /* ============================================================
+       RESPONSIVE HELPERS
+       ============================================================ */
+    .hidden { display: none !important; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+    
+    /* Sidebar scrollbar */
+    .sidebar-inner::-webkit-scrollbar { width: 3px; }
+    .sidebar-inner::-webkit-scrollbar-thumb { background: var(--txt-m); border-radius: 10px; }
+
+    /* ============================================================
+       TEMPLATE CARDS
+       ============================================================ */
+    .template-card {
+        border: 1px solid var(--bdr); border-radius: 1.2rem; padding: 1.25rem;
+        cursor: pointer; transition: all 0.25s ease; background: var(--card);
+        display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .template-card:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--card)); transform: translateY(-2px); }
+
+    /* Student Mode Banner */
+    .student-banner {
+        background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 15%, transparent), transparent);
+        border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+        border-radius: 1rem; padding: 1rem 1.25rem;
+        display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;
+    }
+    </style>
+</head>
+
+<body class="wp-islamic-blue">
+
+<!-- SERVICE WORKER (100% Offline) -->
+<script>
+if ('serviceWorker' in navigator) {
+    const swCode = `
+        const CACHE = 'sv-zenith-pro-v1';
+        self.addEventListener('install', e => self.skipWaiting());
+        self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+        self.addEventListener('fetch', e => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(caches.match(e.request).then(cached => {
+                const nw = fetch(e.request).then(r => { caches.open(CACHE).then(c => c.put(e.request, r.clone())); return r; }).catch(() => cached);
+                return cached || nw;
+            }));
+        });
+    `;
+    const blob = new Blob([swCode], {type:'application/javascript'});
+    navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+}
+</script>
+
+<audio id="os-audio" loop src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA"></audio>
+<div id="toast-container"></div>
+<div id="overlay" onclick="SV.toggleSidebar()"></div>
+
+<!-- ============================================================
+     APP WRAPPER
+     ============================================================ -->
+<div id="app-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar-container">
+        <div class="sidebar-inner">
+            <!-- Logo -->
+            <div style="padding:1.75rem 1.25rem 0.75rem; flex-shrink:0;">
+                <div style="display:flex;align-items:center;gap:0.75rem;cursor:pointer;font-weight:900;font-size:1.2rem;letter-spacing:-0.03em;" onclick="nav('dashboard')">
+                    <div style="width:38px;height:38px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;box-shadow:0 4px 16px var(--accent-glow);">
+                        <i class="fas fa-mosque"></i>
+                    </div>
+                    <span style="color:var(--txt)">StudyVault</span>
+                </div>
+            </div>
+
+            <!-- User Badge -->
+            <div style="padding:0.75rem 1rem 0.5rem;">
+                <div class="glass" style="border-radius:1.2rem;padding:1rem;position:relative;overflow:hidden;">
+                    <div style="position:absolute;right:-8px;top:-8px;width:60px;height:60px;background:var(--accent);border-radius:50%;opacity:0.12;filter:blur(16px);"></div>
+                    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;position:relative;z-index:1;">
+                        <div style="width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;color:var(--accent);background:color-mix(in srgb, var(--accent) 12%, transparent);">س</div>
+                        <div>
+                            <div style="font-size:0.55rem;font-weight:900;text-transform:uppercase;letter-spacing:0.12em;color:var(--txt-m);">Class / درجہ</div>
+                            <div style="font-size:0.875rem;font-weight:800;">سادسہ (Sadesa)</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;font-size:0.7rem;font-weight:800;">
+                        <span style="color:var(--accent)" id="sb-rank">Novice</span>
+                        <span style="color:var(--txt-m)"><span id="sb-xp">0</span> XP</span>
+                    </div>
+                    <div style="height:5px;background:var(--bdr);border-radius:10px;overflow:hidden;">
+                        <div id="sb-xp-bar" style="height:100%;background:linear-gradient(90deg,var(--accent),#818cf8);border-radius:10px;transition:width 1s ease;width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nav -->
+            <nav style="padding:0.5rem 0.75rem;flex:1;overflow-y:auto;" id="main-nav">
+                <button onclick="nav('dashboard')" class="nav-btn" data-target="dashboard"><i class="fas fa-grip w-5 text-center"></i> <span>Dashboard</span></button>
+                <button onclick="nav('planner')" class="nav-btn" data-target="planner"><i class="fas fa-calendar-check w-5 text-center"></i> <span>Aims Planner</span></button>
+                <button onclick="nav('calligraphy')" class="nav-btn" data-target="calligraphy"><i class="fas fa-pen-nib w-5 text-center"></i> <span>Calligraphy Studio</span></button>
+                <button onclick="nav('timer')" class="nav-btn" data-target="timer"><i class="fas fa-stopwatch w-5 text-center"></i> <span>Focus Timer</span></button>
+                <button onclick="nav('settings')" class="nav-btn" data-target="settings"><i class="fas fa-sliders w-5 text-center"></i> <span>Settings</span></button>
+
+                <div style="margin-top:1.25rem;margin-bottom:0.5rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 0.25rem;font-size:0.55rem;font-weight:900;text-transform:uppercase;letter-spacing:0.12em;color:var(--txt-m);margin-bottom:0.4rem;">
+                        <span>My Subjects</span>
+                        <i class="fas fa-plus" style="cursor:pointer;padding:0.35rem;border-radius:50%;background:var(--surf-h);transition:0.2s;" onmouseenter="this.style.color='var(--accent)'" onmouseleave="this.style.color=''" onclick="openModal('modal-subject')"></i>
+                    </div>
+                    <div id="sb-subjects"></div>
+                </div>
+            </nav>
+
+            <!-- Ambient Footer -->
+            <div style="padding:0.75rem 1rem;border-top:1px solid var(--bdr);background:var(--surf-h);flex-shrink:0;">
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.7rem;font-weight:700;">
+                    <span style="color:var(--txt-m);display:flex;align-items:center;gap:0.4rem;"><i class="fas fa-headphones" style="color:var(--accent)"></i> Ambient</span>
+                    <select id="sb-ambient" onchange="SV.setAmbient(this.value)" style="background:transparent;border:none;outline:none;font-weight:700;font-size:0.7rem;color:var(--txt);cursor:pointer;" dir="ltr">
+                        <option value="off">Off</option>
+                        <option value="rain">Rain</option>
+                        <option value="waves">Waves</option>
+                        <option value="wind">Wind</option>
+                        <option value="space">Deep Space</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content">
+
+        <!-- TOPBAR -->
+        <header style="display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1.5rem;background:color-mix(in srgb, var(--bg) 85%, transparent);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:30;flex-shrink:0;">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+                <button onclick="SV.toggleSidebar()" class="btn-ghost" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:0.75rem;padding:0;"><i class="fas fa-bars"></i></button>
+                <span style="font-size:0.65rem;font-weight:900;text-transform:uppercase;letter-spacing:0.15em;color:var(--txt-m);" id="topbar-title">Dashboard</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+                <div style="display:flex;flex-direction:column;text-align:right;display:none;" class="md-show" id="tb-datetime">
+                    <span style="font-size:0.6rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);" id="tb-greeting">Welcome</span>
+                    <span style="font-size:0.75rem;font-weight:700;" id="tb-date"></span>
+                </div>
+                <button onclick="nav('timer')" class="glass" style="padding:0.5rem 0.9rem;border-radius:2rem;font-weight:800;font-size:0.75rem;display:flex;align-items:center;gap:0.4rem;cursor:pointer;transition:all 0.2s;" title="Timer">
+                    <i class="fas fa-stopwatch" style="color:var(--accent)"></i> <span id="mini-timer">25:00</span>
+                </button>
+                <button onclick="SV.toggleLang()" class="btn-ghost" style="padding:0.5rem 0.75rem;font-size:0.7rem;border-radius:0.75rem;" title="Toggle Language">
+                    <i class="fas fa-language" style="color:var(--accent)"></i> <span id="tb-lang">EN</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- VIEWS -->
+        <div id="views-wrapper">
+
+            <!-- ====================================================
+                 DASHBOARD
+                 ==================================================== -->
+            <section id="view-dashboard" class="view-section active" style="max-width:1100px;margin:0 auto;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;gap:1rem;">
+                    <div>
+                        <h1 style="font-size:clamp(2.5rem,6vw,4rem);font-weight:900;letter-spacing:-0.04em;margin-bottom:0.25rem;">Overview</h1>
+                        <p style="color:var(--txt-m);font-size:0.9rem;cursor:pointer;" id="dash-quote" onclick="SV.newQuote()" title="New quote">"Focus determines reality." <i class="fas fa-sync-alt" style="font-size:0.65rem;"></i></p>
+                    </div>
+                    <div class="glass" style="border-radius:1.5rem;padding:1.2rem 1.75rem;text-align:center;cursor:pointer;min-width:130px;transition:all 0.25s;" onclick="nav('settings')">
+                        <div style="font-size:0.55rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:0.3rem;" id="exam-name-disp">Exam</div>
+                        <div style="font-size:2.2rem;font-weight:900;line-height:1;"><span id="exam-days">--</span></div>
+                        <div style="font-size:0.7rem;color:var(--txt-m);font-weight:700;">Days Left</div>
+                    </div>
+                </div>
+
+                <!-- Daily Goal Bar -->
+                <div class="glass" style="border-radius:1.75rem;padding:1.5rem 2rem;margin-bottom:1.5rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0.75rem;">
+                        <div>
+                            <div style="font-size:0.6rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);margin-bottom:0.25rem;">Daily Focus Goal</div>
+                            <div style="font-size:1.4rem;font-weight:900;color:var(--accent);" id="goal-motivate">Let's Start!</div>
+                        </div>
+                        <div style="font-size:0.8rem;font-weight:800;color:var(--txt-m);"><span id="goal-prog-txt">0</span> / <span id="goal-target-txt">120</span> Mins</div>
+                    </div>
+                    <div style="height:10px;background:var(--bdr);border-radius:10px;overflow:hidden;">
+                        <div id="goal-bar" style="height:100%;background:linear-gradient(90deg,var(--accent),#818cf8);border-radius:10px;transition:width 1s ease;width:0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem;">
+                    <div class="stat-card">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0.5rem;">
+                            <span style="font-size:0.55rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);">Rank</span>
+                            <span style="font-size:0.65rem;font-weight:800;color:var(--txt-m);"><span id="xp-disp">0</span>/<span id="xp-next">100</span> XP</span>
+                        </div>
+                        <div style="font-size:1.6rem;font-weight:900;color:#a855f7;margin-bottom:0.5rem;" id="rank-disp">Novice</div>
+                        <div style="height:5px;background:var(--bdr);border-radius:10px;overflow:hidden;">
+                            <div id="xp-bar" style="height:100%;background:#a855f7;border-radius:10px;transition:width 1s ease;width:0%;"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div style="font-size:0.55rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);margin-bottom:0.4rem;">Total Focus</div>
+                        <div style="font-size:2rem;font-weight:900;color:#3b82f6;" id="stat-time">0h 0m</div>
+                    </div>
+                    <div class="stat-card">
+                        <div style="font-size:0.55rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);margin-bottom:0.4rem;">Goals Completed</div>
+                        <div style="font-size:2rem;font-weight:900;color:#10b981;" id="stat-tasks">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div style="font-size:0.55rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);margin-bottom:0.4rem;">Streak</div>
+                        <div style="font-size:2rem;font-weight:900;color:#f59e0b;"><span id="stat-streak">0</span> <span style="font-size:0.85rem;font-weight:700;color:var(--txt-m);">Days</span></div>
+                    </div>
+                </div>
+
+                <!-- Chart + Quick Aims + Scratchpad -->
+                <div style="display:grid;grid-template-columns:1fr 340px;gap:1.25rem;align-items:start;" id="dash-grid">
+                    <div class="glass" style="border-radius:1.75rem;padding:1.75rem 2rem;">
+                        <h3 style="font-size:0.95rem;font-weight:900;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-chart-bar" style="color:var(--accent)"></i> Activity (7 Days)</h3>
+                        <div id="activity-chart" style="height:160px;display:flex;align-items:flex-end;gap:0.5rem;"></div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:1rem;">
+                        <div class="glass" style="border-radius:1.75rem;padding:1.5rem 1.75rem;">
+                            <h3 style="font-size:0.85rem;font-weight:900;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-bolt" style="color:var(--accent)"></i> Priority Aims</h3>
+                            <div id="quick-aims" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+                        </div>
+                        <div class="glass" style="border-radius:1.75rem;padding:1.5rem 1.75rem;">
+                            <h3 style="font-size:0.85rem;font-weight:900;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-pen-nib" style="color:var(--accent)"></i> Scratchpad</h3>
+                            <textarea id="scratchpad" style="width:100%;min-height:90px;background:transparent;border:none;outline:none;resize:none;font-size:0.85rem;font-weight:500;color:var(--txt);font-family:inherit;" placeholder="Quick thoughts..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================
+                 SUBJECTS / FOLDERS
+                 ==================================================== -->
+            <section id="view-subjects" class="view-section" style="max-width:1100px;margin:0 auto;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+                    <h1 style="font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-0.03em;">My Subjects</h1>
+                    <button onclick="openModal('modal-subject')" class="btn-primary" style="padding:0.75rem 1.5rem;font-size:0.9rem;display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-folder-plus"></i> New Subject</button>
+                </div>
+                <div id="folders-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;"></div>
+            </section>
+
+            <!-- ====================================================
+                 FOLDER DETAIL
+                 ==================================================== -->
+            <section id="view-folder-detail" class="view-section" style="max-width:900px;margin:0 auto;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
+                    <button onclick="nav('subjects')" class="btn-ghost" style="padding:0.6rem 1.2rem;font-size:0.85rem;display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-arrow-left" id="back-icon"></i> Back</button>
+                    <div style="display:flex;gap:0.5rem;">
+                        <button onclick="SV.togglePaperMode()" class="btn-ghost" style="padding:0.6rem 1rem;font-size:0.75rem;display:flex;align-items:center;gap:0.4rem;"><i class="fas fa-feather"></i> Assignment Mode</button>
+                        <button onclick="SV.deleteFolder()" style="padding:0.6rem 1rem;border-radius:0.875rem;border:none;background:rgba(239,68,68,0.12);color:#ef4444;cursor:pointer;font-weight:700;font-size:0.85rem;transition:all 0.2s;" onmouseover="this.style.background='#ef4444';this.style.color='white'" onmouseout="this.style.background='rgba(239,68,68,0.12)';this.style.color='#ef4444'"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <div class="glass" style="border-radius:2rem;padding:2rem 2.25rem;margin-bottom:1.5rem;border-top:4px solid var(--accent);">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                        <div style="flex:1;">
+                            <h1 id="folder-title" style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:900;letter-spacing:-0.03em;margin-bottom:0.5rem;"></h1>
+                            <div id="folder-meta" style="display:none;">
+                                <div style="font-size:0.75rem;font-weight:700;color:var(--txt-m);margin-bottom:0.25rem;"><span style="color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;font-size:0.6rem;">Book:</span> <span id="folder-book"></span></div>
+                                <div style="font-size:0.75rem;font-weight:700;color:var(--txt-m);"><span style="color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;font-size:0.6rem;">Syllabus:</span> <span id="folder-syllabus"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="height:8px;background:var(--bdr);border-radius:10px;overflow:hidden;margin-top:1.25rem;">
+                        <div id="folder-prog" style="height:100%;border-radius:10px;transition:width 1s ease;background:var(--accent);width:0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div style="display:flex;gap:0.25rem;margin-bottom:1.25rem;background:var(--surf-h);border-radius:1rem;padding:0.35rem;">
+                    <button onclick="SV.switchTab('aims')" id="tab-aims" style="flex:1;padding:0.6rem;border-radius:0.75rem;border:none;font-weight:800;font-size:0.8rem;cursor:pointer;transition:all 0.25s;background:var(--accent);color:white;">Aims</button>
+                    <button onclick="SV.switchTab('notes')" id="tab-notes" style="flex:1;padding:0.6rem;border-radius:0.75rem;border:none;font-weight:800;font-size:0.8rem;cursor:pointer;transition:all 0.25s;background:transparent;color:var(--txt-m);">Notes</button>
+                    <button onclick="SV.switchTab('flashcards')" id="tab-flashcards" style="flex:1;padding:0.6rem;border-radius:0.75rem;border:none;font-weight:800;font-size:0.8rem;cursor:pointer;transition:all 0.25s;background:transparent;color:var(--txt-m);">Flashcards</button>
+                </div>
+
+                <div id="tab-aims-content">
+                    <div class="glass" style="border-radius:1.75rem;padding:1.5rem 1.75rem;margin-bottom:1rem;">
+                        <div style="display:flex;gap:0.75rem;">
+                            <input type="text" id="aim-input" class="inp" placeholder="Add a new aim..." style="flex:1;" onkeydown="if(event.key==='Enter')SV.addAim()">
+                            <button onclick="SV.addAim()" class="btn-primary" style="padding:0.75rem 1.25rem;white-space:nowrap;"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                    <div id="folder-aims" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+                </div>
+                <div id="tab-notes-content" class="hidden">
+                    <textarea id="folder-notes" class="inp" style="min-height:500px;resize:vertical;padding:1.5rem;line-height:1.85;font-size:1rem;" placeholder="Start typing... auto-saves as you type."></textarea>
+                </div>
+                <div id="tab-flashcards-content" class="hidden">
+                    <button onclick="openModal('modal-flashcard')" style="width:100%;padding:1.5rem;border-radius:1.5rem;border:2px dashed var(--bdr);background:transparent;color:var(--txt-m);cursor:pointer;font-weight:800;font-size:1rem;margin-bottom:1.25rem;transition:all 0.25s;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--bdr)';this.style.color='var(--txt-m)'"><i class="fas fa-plus" style="margin-right:0.5rem;"></i> Add Flashcard</button>
+                    <div id="flashcards-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;"></div>
+                </div>
+            </section>
+
+            <!-- ====================================================
+                 AIMS PLANNER
+                 ==================================================== -->
+            <section id="view-planner" class="view-section" style="max-width:750px;margin:0 auto;">
+                <h1 style="font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-0.03em;margin-bottom:2rem;">Aims Planner</h1>
+                <div class="glass" style="border-radius:1.75rem;padding:1.75rem 2rem;margin-bottom:1.5rem;">
+                    <h3 style="font-size:0.85rem;font-weight:900;color:var(--accent);margin-bottom:1rem;"><i class="fas fa-plus-circle" style="margin-right:0.4rem;"></i> Add New Aim</h3>
+                    <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                        <select id="plan-subject" class="inp"></select>
+                        <div style="display:flex;gap:0.75rem;">
+                            <input type="text" id="plan-aim" class="inp" placeholder="What's your target?" style="flex:1;" onkeydown="if(event.key==='Enter')SV.addAimFromPlanner()">
+                            <button onclick="SV.addAimFromPlanner()" class="btn-primary" style="padding:0.75rem 1.5rem;">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass" style="border-radius:1.75rem;padding:1.75rem 2rem;">
+                    <h3 style="font-size:0.65rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);margin-bottom:1rem;">Pending Aims</h3>
+                    <div id="planner-list" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+                </div>
+            </section>
+
+            <!-- ====================================================
+                 CALLIGRAPHY STUDIO ✨ (NEW FEATURE)
+                 ==================================================== -->
+            <section id="view-calligraphy" class="view-section" id="calligraphy-workspace">
+                <div style="max-width:1100px;margin:0 auto;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
+                        <div>
+                            <h1 style="font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-0.04em;">Calligraphy Studio</h1>
+                            <p style="color:var(--txt-m);font-size:0.85rem;">Advanced Urdu/Arabic Typography & Assignment Tool</p>
+                        </div>
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <button onclick="SV.calli.exportPNG()" class="btn-ghost" style="padding:0.6rem 1rem;font-size:0.8rem;"><i class="fas fa-image" style="margin-right:0.35rem;"></i>PNG</button>
+                            <button onclick="SV.calli.exportPDF()" class="btn-ghost" style="padding:0.6rem 1rem;font-size:0.8rem;"><i class="fas fa-file-pdf" style="margin-right:0.35rem;"></i>PDF</button>
+                            <button onclick="SV.calli.applyTemplate('assignment')" class="btn-primary" style="padding:0.6rem 1rem;font-size:0.8rem;"><i class="fas fa-graduation-cap" style="margin-right:0.35rem;"></i>Student Mode</button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Templates -->
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.75rem;margin-bottom:1.5rem;">
+                        <div class="template-card" onclick="SV.calli.applyTemplate('bismillah')">
+                            <div style="font-size:1.1rem;">🌙</div>
+                            <div style="font-size:0.8rem;font-weight:800;">Bismillah Header</div>
+                            <div style="font-size:0.65rem;color:var(--txt-m);">بسم اللہ الرحمن الرحیم</div>
+                        </div>
+                        <div class="template-card" onclick="SV.calli.applyTemplate('assignment')">
+                            <div style="font-size:1.1rem;">📄</div>
+                            <div style="font-size:0.8rem;font-weight:800;">MANUU Assignment</div>
+                            <div style="font-size:0.65rem;color:var(--txt-m);">Formatted page</div>
+                        </div>
+                        <div class="template-card" onclick="SV.calli.applyTemplate('letter')">
+                            <div style="font-size:1.1rem;">✉️</div>
+                            <div style="font-size:0.8rem;font-weight:800;">Formal Letter</div>
+                            <div style="font-size:0.65rem;color:var(--txt-m);">خط رسمی</div>
+                        </div>
+                        <div class="template-card" onclick="SV.calli.applyTemplate('dua')">
+                            <div style="font-size:1.1rem;">🤲</div>
+                            <div style="font-size:0.8rem;font-weight:800;">Dua / Ayah</div>
+                            <div style="font-size:0.65rem;color:var(--txt-m);">Centered calligraphy</div>
+                        </div>
+                        <div class="template-card" onclick="SV.calli.applyTemplate('clear')">
+                            <div style="font-size:1.1rem;">✨</div>
+                            <div style="font-size:0.8rem;font-weight:800;">Clear Canvas</div>
+                            <div style="font-size:0.65rem;color:var(--txt-m);">Start fresh</div>
+                        </div>
+                    </div>
+
+                    <!-- Toolbar -->
+                    <div class="glass" style="border-radius:1.5rem;padding:1rem 1.25rem;margin-bottom:1rem;">
+                        <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;">
+
+                            <!-- Font -->
+                            <div>
+                                <div style="font-size:0.55rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);margin-bottom:0.4rem;">Font</div>
+                                <div class="toolbar-group">
+                                    <button class="tool-btn active" id="fn-nastaliq" onclick="SV.calli.setFont('nastaliq')">Nastaliq</button>
+                                    <button class="tool-btn" id="fn-scheherazade" onclick="SV.calli.setFont('scheherazade')">Scheherazade</button>
+                                    <button class="tool-btn" id="fn-amiri" onclick="SV.calli.setFont('amiri')">Amiri</button>
+                                    <button class="tool-btn" id="fn-inter" onclick="SV.calli.setFont('inter')">Inter</button>
+                                </div>
+                            </div>
+
+                            <!-- Ink Color -->
+                            <div>
+                                <div style="font-size:0.55rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);margin-bottom:0.4rem;">Ink Color</div>
+                                <div class="toolbar-group">
+                                    <div class="color-swatch active" style="background:#1a1a2e;" data-color="#1a1a2e" onclick="SV.calli.setColor(this)" title="Deep Blue"></div>
+                                    <div class="color-swatch" style="background:#0a0a0a;" data-color="#0a0a0a" onclick="SV.calli.setColor(this)" title="Classic Black"></div>
+                                    <div class="color-swatch" style="background:#8b1a1a;" data-color="#8b1a1a" onclick="SV.calli.setColor(this)" title="Crimson Red"></div>
+                                    <div class="color-swatch" style="background:#1a4a2e;" data-color="#1a4a2e" onclick="SV.calli.setColor(this)" title="Forest Green"></div>
+                                    <div class="color-swatch" style="background:#7c4dcc;" data-color="#7c4dcc" onclick="SV.calli.setColor(this)" title="Royal Purple"></div>
+                                    <div class="color-swatch" style="background:#c77c14;" data-color="#c77c14" onclick="SV.calli.setColor(this)" title="Gold"></div>
+                                    <input type="color" value="#1a1a2e" id="custom-color" onchange="SV.calli.setCustomColor(this.value)" title="Custom" style="width:28px;height:28px;border-radius:50%;border:none;cursor:pointer;padding:0;">
+                                </div>
+                            </div>
+
+                            <!-- Paper -->
+                            <div>
+                                <div style="font-size:0.55rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);margin-bottom:0.4rem;">Paper</div>
+                                <div class="toolbar-group">
+                                    <button class="tool-btn active" id="paper-plain" onclick="SV.calli.setPaper('plain')">Plain</button>
+                                    <button class="tool-btn" id="paper-lined" onclick="SV.calli.setPaper('lined')">Lined</button>
+                                    <button class="tool-btn" id="paper-parchment" onclick="SV.calli.setPaper('parchment')">Parchment</button>
+                                    <button class="tool-btn" id="paper-grid" onclick="SV.calli.setPaper('grid')">Grid</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Second Row Controls -->
+                        <div style="display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:0.85rem;align-items:center;">
+                            <div style="display:flex;flex-direction:column;gap:0.25rem;min-width:140px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.65rem;font-weight:700;color:var(--txt-m);">
+                                    <span>Font Size</span><span id="fs-val">24px</span>
+                                </div>
+                                <input type="range" id="font-size-sl" min="14" max="72" value="24" oninput="SV.calli.setFontSize(this.value)">
+                            </div>
+                            <div style="display:flex;flex-direction:column;gap:0.25rem;min-width:140px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.65rem;font-weight:700;color:var(--txt-m);">
+                                    <span>Line Height</span><span id="lh-val">2.5</span>
+                                </div>
+                                <input type="range" id="line-height-sl" min="1" max="4" step="0.1" value="2.5" oninput="SV.calli.setLineHeight(this.value)">
+                            </div>
+                            <div style="display:flex;flex-direction:column;gap:0.25rem;min-width:140px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.65rem;font-weight:700;color:var(--txt-m);">
+                                    <span>Letter Spacing</span><span id="ls-val">0em</span>
+                                </div>
+                                <input type="range" id="letter-spacing-sl" min="-0.05" max="0.3" step="0.01" value="0" oninput="SV.calli.setLetterSpacing(this.value)">
+                            </div>
+                            <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+                                <button class="tool-btn" id="calli-mode-btn" onclick="SV.calli.toggleCalliMode()"><i class="fas fa-feather" style="margin-right:0.3rem;"></i>Calli Mode</button>
+                                <button class="tool-btn" onclick="SV.calli.toggleDir()"><i class="fas fa-exchange-alt" style="margin-right:0.3rem;"></i><span id="dir-btn-txt">RTL</span></button>
+                                <button class="tool-btn" onclick="SV.calli.bold()" title="Bold"><b>B</b></button>
+                                <button class="tool-btn" onclick="SV.calli.italic()" title="Italic"><i>I</i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Mode Banner (shows when activated) -->
+                    <div id="student-banner" class="student-banner hidden">
+                        <i class="fas fa-graduation-cap" style="color:var(--accent);font-size:1.2rem;"></i>
+                        <div>
+                            <div style="font-weight:800;font-size:0.85rem;">Student Mode Active</div>
+                            <div style="font-size:0.7rem;color:var(--txt-m);">MANUU-style formatting applied — Header, Sub-heading & Body</div>
+                        </div>
+                        <button onclick="document.getElementById('student-banner').classList.add('hidden')" style="margin-left:auto;background:none;border:none;color:var(--txt-m);cursor:pointer;"><i class="fas fa-times"></i></button>
+                    </div>
+
+                    <!-- Canvas Area -->
+                    <div id="calli-preview-wrap" style="position:relative;">
+                        <textarea id="calli-preview" dir="rtl" class="paper-parchment" placeholder="بسم اللہ الرحمن الرحیم
+یہاں اردو یا عربی لکھیں..."></textarea>
+                    </div>
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.75rem;font-size:0.7rem;color:var(--txt-m);font-weight:600;">
+                        <span>Auto-saved to browser ✓</span>
+                        <span id="char-count">0 chars</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================
+                 FOCUS TIMER
+                 ==================================================== -->
+            <section id="view-timer" class="view-section" style="max-width:700px;margin:0 auto;text-align:center;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+                    <h1 style="font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-0.03em;">Deep Focus</h1>
+                    <button onclick="SV.toggleZen()" class="btn-ghost" style="padding:0.6rem 1rem;font-size:0.8rem;display:flex;align-items:center;gap:0.4rem;"><i class="fas fa-expand"></i> Zen Mode</button>
+                </div>
+
+                <!-- Presets -->
+                <div class="glass" style="border-radius:1.75rem;padding:0.75rem;display:inline-flex;gap:0.4rem;margin-bottom:2rem;">
+                    <button onclick="SV.applyPreset(25,5)" class="tool-btn">🍅 25/5</button>
+                    <button onclick="SV.applyPreset(50,10)" class="tool-btn">🧠 50/10</button>
+                    <button onclick="SV.applyPreset(90,15)" class="tool-btn">📚 90/15</button>
+                </div>
+
+                <!-- Ring -->
+                <div style="position:relative;width:min(340px,80vw);height:min(340px,80vw);margin:0 auto 2rem;" id="timer-wrap">
+                    <svg style="width:100%;height:100%;drop-shadow:0 0 30px var(--accent-glow);" viewBox="0 0 100 100">
+                        <circle style="stroke:var(--bdr);stroke-width:2;fill:transparent;opacity:0.4;" cx="50" cy="50" r="47"></circle>
+                        <circle id="timer-ring" class="progress-ring__circle" style="stroke:var(--accent);stroke-width:3.5;fill:transparent;stroke-linecap:round;stroke-dasharray:296;stroke-dashoffset:0;" cx="50" cy="50" r="47"></circle>
+                    </svg>
+                    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                        <div id="timer-disp" style="font-size:clamp(3.5rem,15vw,6rem);font-weight:900;letter-spacing:-0.04em;line-height:1;" dir="ltr">25:00</div>
+                        <div id="timer-lbl" style="font-size:0.65rem;font-weight:900;text-transform:uppercase;letter-spacing:0.3em;color:var(--accent);background:color-mix(in srgb, var(--accent) 12%, transparent);padding:0.4rem 1.2rem;border-radius:2rem;border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);margin-top:0.75rem;">FOCUS</div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div style="display:flex;justify-content:center;gap:0.75rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+                    <button onclick="SV.startTimer()" class="btn-primary" style="padding:1rem 2.5rem;font-size:1.1rem;border-radius:1.25rem;flex:1;max-width:200px;">START</button>
+                    <button onclick="SV.pauseTimer()" class="btn-ghost" style="padding:1rem 2rem;font-size:1.1rem;border-radius:1.25rem;flex:1;max-width:200px;">PAUSE</button>
+                    <button onclick="SV.resetTimer()" class="btn-ghost" style="padding:1rem 1.2rem;font-size:1.1rem;border-radius:1.25rem;"><i class="fas fa-redo"></i></button>
+                    <button onclick="SV.skipPhase()" class="btn-ghost" style="padding:1rem 1.2rem;font-size:1.1rem;border-radius:1.25rem;"><i class="fas fa-forward"></i></button>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;align-items:center;">
+                    <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.85rem;font-weight:700;">
+                        <label class="toggle"><input type="checkbox" id="auto-flow" onchange="SV.setState('autoFlow', this.checked)"><span class="toggle-slider"></span></label>
+                        Auto-Flow
+                    </label>
+                    <div class="glass" style="padding:0.5rem 1rem;border-radius:2rem;font-size:0.8rem;font-weight:800;">
+                        Sessions: <span id="session-ct" style="color:var(--accent);">🍅 0</span>
+                    </div>
+                </div>
+
+                <!-- Timer settings -->
+                <div class="glass" style="border-radius:1.5rem;padding:1.5rem;margin-top:1.5rem;display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;">
+                    <div>
+                        <div style="font-size:0.6rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);margin-bottom:0.4rem;">Focus (min)</div>
+                        <input type="number" id="focus-time" class="inp" style="width:80px;text-align:center;" min="5" max="180" value="25" onchange="SV.setState('focusTime', +this.value)">
+                    </div>
+                    <div>
+                        <div style="font-size:0.6rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);margin-bottom:0.4rem;">Break (min)</div>
+                        <input type="number" id="break-time" class="inp" style="width:80px;text-align:center;" min="1" max="60" value="5" onchange="SV.setState('breakTime', +this.value)">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================================
+                 SETTINGS
+                 ==================================================== -->
+            <section id="view-settings" class="view-section" style="max-width:800px;margin:0 auto;">
+                <h1 style="font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-0.03em;margin-bottom:2rem;">Settings & Themes</h1>
+
+                <div class="glass" style="border-radius:2rem;padding:2rem 2.25rem;">
+
+                    <!-- Theme -->
+                    <div class="settings-section">
+                        <span class="settings-label">Visual Theme</span>
+                        <div class="theme-grid" id="theme-grid"></div>
+                    </div>
+
+                    <div class="islamic-divider"><span class="islamic-star"></span></div>
+
+                    <!-- Wallpaper -->
+                    <div class="settings-section">
+                        <span class="settings-label">Background Style</span>
+                        <div class="wp-grid" id="wp-grid"></div>
+                    </div>
+
+                    <div class="islamic-divider"><span class="islamic-star"></span></div>
+
+                    <!-- Sounds -->
+                    <div class="settings-section">
+                        <span class="settings-label">Sound Effects</span>
+                        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                            <label style="display:flex;justify-content:space-between;align-items:center;font-size:0.9rem;font-weight:700;">
+                                <span>Tap Sounds</span>
+                                <label class="toggle"><input type="checkbox" id="snd-tap" checked onchange="SV.setState('soundTap', this.checked)"><span class="toggle-slider"></span></label>
+                            </label>
+                            <label style="display:flex;justify-content:space-between;align-items:center;font-size:0.9rem;font-weight:700;">
+                                <span>Timer Tick</span>
+                                <label class="toggle"><input type="checkbox" id="snd-tick" checked onchange="SV.setState('soundTick', this.checked)"><span class="toggle-slider"></span></label>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="islamic-divider"><span class="islamic-star"></span></div>
+
+                    <!-- Exam Tracker -->
+                    <div class="settings-section">
+                        <span class="settings-label">Exam Tracker</span>
+                        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                            <input type="text" id="exam-name" class="inp" placeholder="Exam name (e.g., Final Exam)" value="Finals">
+                            <input type="date" id="exam-date" class="inp" onchange="SV.setExam()">
+                        </div>
+                    </div>
+
+                    <div class="islamic-divider"><span class="islamic-star"></span></div>
+
+                    <!-- Daily Goal -->
+                    <div class="settings-section">
+                        <span class="settings-label">Daily Focus Goal</span>
+                        <div style="display:flex;align-items:center;gap:1rem;">
+                            <input type="range" id="daily-goal-sl" min="30" max="480" step="15" value="120" oninput="SV.setState('dailyGoal', +this.value); document.getElementById('daily-goal-val').textContent = this.value + ' min'" style="flex:1;">
+                            <span id="daily-goal-val" style="font-weight:800;font-size:0.85rem;white-space:nowrap;">120 min</span>
+                        </div>
+                    </div>
+
+                    <div class="islamic-divider"><span class="islamic-star"></span></div>
+
+                    <!-- Data Management -->
+                    <div class="settings-section" style="margin-bottom:0;">
+                        <span class="settings-label">Data Management</span>
+                        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                            <button onclick="SV.exportData()" class="btn-ghost" style="padding:0.75rem 1.25rem;font-size:0.85rem;"><i class="fas fa-download" style="margin-right:0.4rem;"></i>Export Backup</button>
+                            <label class="btn-ghost" style="padding:0.75rem 1.25rem;font-size:0.85rem;cursor:pointer;border-radius:1rem;border:1px solid var(--bdr);font-weight:700;"><i class="fas fa-upload" style="margin-right:0.4rem;"></i>Import Backup<input type="file" accept=".json" onchange="SV.importData(event)" class="hidden"></label>
+                            <button onclick="SV.clearData()" style="padding:0.75rem 1.25rem;font-size:0.85rem;border-radius:1rem;border:none;background:rgba(239,68,68,0.12);color:#ef4444;cursor:pointer;font-weight:700;" onmouseover="this.style.background='#ef4444';this.style.color='white'" onmouseout="this.style.background='rgba(239,68,68,0.12)';this.style.color='#ef4444'"><i class="fas fa-trash" style="margin-right:0.4rem;"></i>Factory Reset</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div><!-- end views-wrapper -->
+    </div><!-- end main-content -->
+</div><!-- end app-wrapper -->
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+<div id="modal-subject" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <h3 style="font-size:1.3rem;font-weight:900;margin-bottom:1.5rem;">New Subject</h3>
+        <input type="text" id="sub-name" class="inp" placeholder="Subject name (e.g., Tafseer)" style="margin-bottom:0.75rem;">
+        <input type="text" id="sub-book" class="inp" placeholder="Book name (optional)" style="margin-bottom:0.75rem;">
+        <input type="text" id="sub-syllabus" class="inp" placeholder="Syllabus details (optional)" style="margin-bottom:1.5rem;">
+        <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+            <button onclick="closeModal('modal-subject')" class="btn-ghost" style="padding:0.75rem 1.5rem;">Cancel</button>
+            <button onclick="SV.createFolder()" class="btn-primary" style="padding:0.75rem 1.5rem;">Create</button>
+        </div>
+    </div>
+</div>
+
+<div id="modal-flashcard" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <h3 style="font-size:1.3rem;font-weight:900;margin-bottom:1.5rem;">New Flashcard</h3>
+        <div style="margin-bottom:0.75rem;">
+            <label style="font-size:0.65rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);display:block;margin-bottom:0.4rem;">Question (Front)</label>
+            <textarea id="fc-front" class="inp" rows="3" placeholder="Write the question..."></textarea>
+        </div>
+        <div style="margin-bottom:1.5rem;">
+            <label style="font-size:0.65rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--txt-m);display:block;margin-bottom:0.4rem;">Answer (Back)</label>
+            <textarea id="fc-back" class="inp" rows="3" placeholder="Write the answer..."></textarea>
+        </div>
+        <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+            <button onclick="closeModal('modal-flashcard')" class="btn-ghost" style="padding:0.75rem 1.5rem;">Cancel</button>
+            <button onclick="SV.createFlashcard()" class="btn-primary" style="padding:0.75rem 1.5rem;">Save Card</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT ENGINE
+     ============================================================ -->
+<script>
+'use strict';
+
+// ================================================================
+// UTILITIES
+// ================================================================
+function openModal(id) { const m = document.getElementById(id); if(m) m.classList.remove('hidden'); }
+function closeModal(id) { const m = document.getElementById(id); if(m) m.classList.add('hidden'); }
+document.addEventListener('keydown', e => { if(e.key === 'Escape') document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach(m => m.classList.add('hidden')); });
+document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if(e.target === m) m.classList.add('hidden'); }));
+
+function showToast(msg, icon = 'check-circle') {
+    const c = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<i class="fas fa-${icon}" style="margin-right:0.5rem;color:var(--accent)"></i> ${msg}`;
+    c.appendChild(t);
+    setTimeout(() => { t.classList.add('fade-out'); setTimeout(() => t.remove(), 350); }, 3000);
+}
+
+// Mobile swipe
+let touchX = 0;
+document.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, {passive:true});
+document.addEventListener('touchend', e => {
+    if(window.innerWidth > 768) return;
+    const diff = e.changedTouches[0].screenX - touchX;
+    const isRTL = document.documentElement.dir === 'rtl';
+    if(Math.abs(diff) < 60) return;
+    const sb = document.getElementById('sidebar-container');
+    const ov = document.getElementById('overlay');
+    if((!isRTL && diff > 0) || (isRTL && diff < 0)) { sb.classList.add('open'); ov.classList.add('open'); }
+    else { sb.classList.remove('open'); ov.classList.remove('open'); }
+}, {passive:true});
+
+// Audio context init (user gesture required)
+let audioCtx = null, activeNodes = [];
+document.addEventListener('click', function init() {
+    try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if(audioCtx.state === 'suspended') audioCtx.resume();
+    } catch(e) {}
+    const a = document.getElementById('os-audio');
+    if(a && a.paused) a.play().catch(()=>{});
+}, {once: true});
+
+function playSound(type, settings) {
+    if(!audioCtx) return;
+    try {
+        if(audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        const t = audioCtx.currentTime;
+        if(type === 'tap' && settings.soundTap) {
+            osc.type = 'triangle'; osc.frequency.setValueAtTime(380, t);
+            gain.gain.setValueAtTime(0.18, t); gain.gain.exponentialRampToValueAtTime(0.001, t+0.1);
+            osc.start(t); osc.stop(t+0.1);
+        } else if(type === 'tick' && settings.soundTick) {
+            osc.type = 'sine'; osc.frequency.setValueAtTime(820, t);
+            gain.gain.setValueAtTime(0.04, t); gain.gain.exponentialRampToValueAtTime(0.001, t+0.04);
+            osc.start(t); osc.stop(t+0.04);
+        } else if(type === 'end') {
+            osc.type = 'square'; osc.frequency.setValueAtTime(520, t); osc.frequency.exponentialRampToValueAtTime(840, t+0.25);
+            gain.gain.setValueAtTime(0.35, t); gain.gain.linearRampToValueAtTime(0, t+0.8);
+            osc.start(t); osc.stop(t+0.8);
+        }
+    } catch(e) {}
+}
+
+function stopAmbient() {
+    activeNodes.forEach(n => { try { n.stop(); n.disconnect(); } catch(e){} });
+    activeNodes = [];
+    const a = document.getElementById('os-audio'); if(a) a.pause();
+}
+
+function playAmbient(type) {
+    stopAmbient();
+    if(type === 'off' || !audioCtx) return;
+    try {
+        const master = audioCtx.createGain(); master.gain.value = 0.35; master.connect(audioCtx.destination);
+        const bSize = audioCtx.sampleRate * 3, b = audioCtx.createBuffer(1, bSize, audioCtx.sampleRate), data = b.getChannelData(0);
+        let last = 0;
+        for(let i=0; i<bSize; i++) { const w = Math.random()*2-1; data[i] = (last + 0.02*w)/1.02; last=data[i]; data[i]*=3.5; }
+        const src = audioCtx.createBufferSource(); src.buffer = b; src.loop = true;
+        const filt = audioCtx.createBiquadFilter(); filt.type = 'lowpass';
+        filt.frequency.value = type==='rain' ? 700 : type==='space' ? 150 : type==='wind' ? 300 : 500;
+        if(type === 'waves') {
+            const lfo = audioCtx.createOscillator(), lg = audioCtx.createGain();
+            lfo.frequency.value = 0.08; lg.gain.value = 0.45;
+            lfo.connect(lg); lg.connect(master.gain); lfo.start(); activeNodes.push(lfo);
+        }
+        src.connect(filt); filt.connect(master); src.start(); activeNodes.push(src);
+    } catch(e) {}
+}
+
+// ================================================================
+// DATA / STATE
+// ================================================================
+const SADESA_SUBJECTS = [
+    { id:'sub1', name:'Tafseer (تفسیر)', book:'Jalalain (جلالین شریف)', syllabus:'ابتدا تا ص: ۳۶ سورہ بقرہ کامل', color:'#3b82f6', tasks:[], notes:'', flashcards:[], lastStudied:null },
+    { id:'sub2', name:'Hadeeth (حدیث)', book:'Mishkat (مشکاۃ المصابیح)', syllabus:'ابتدا تا ص: ۵۰', color:'#10b981', tasks:[], notes:'', flashcards:[], lastStudied:null },
+    { id:'sub3', name:'Fiqh (فقہ)', book:'Hidayah (ہدایہ اولین)', syllabus:'ابتدا تا ص: ۱۱۵', color:'#f59e0b', tasks:[], notes:'', flashcards:[], lastStudied:null },
+    { id:'sub4', name:'Balaghat (بلاغت)', book:'Mukhtasar (مختصر المعانی)', syllabus:'ابتدا تا ما قبل المسند الیہ', color:'#ec4899', tasks:[], notes:'', flashcards:[], lastStudied:null },
+    { id:'sub5', name:'Usool (اصول حدیث)', book:'Nuzhat al-Nazar (نزہۃ النظر)', syllabus:'کامل', color:'#8b5cf6', tasks:[], notes:'', flashcards:[], lastStudied:null },
+    { id:'sub6', name:'Adab (ادب)', book:'Al-Madih (المدیح النبوی)', syllabus:'ابتدا ص ۵ تا ص ۷۵', color:'#ef4444', tasks:[], notes:'', flashcards:[], lastStudied:null },
+    { id:'sub7', name:'Insha (انشا)', book:'Khariji Tamrinat (خارجی تمرینات)', syllabus:'حسب معیار درجہ', color:'#14b8a6', tasks:[], notes:'', flashcards:[], lastStudied:null },
+    { id:'sub8', name:'English (انگریزی)', book:'Darjah Yazdaham', syllabus:'تفصیل الگ ہے', color:'#6366f1', tasks:[], notes:'', flashcards:[], lastStudied:null },
+    { id:'sub9', name:'Quran (تدوین قرآن)', book:'Tadween Quran (تدوین قرآن)', syllabus:'کامل (مطالعہ)', color:'#f97316', tasks:[], notes:'', flashcards:[], lastStudied:null }
+];
+
+const RANKS = [
+    {name:'Novice', xp:0, next:100},
+    {name:'Scholar',xp:100,next:300},
+    {name:'Hafiz',xp:300,next:600},
+    {name:'Mufti',xp:600,next:1000},
+    {name:'Imam',xp:1000,next:1800},
+    {name:'Shaykh',xp:1800,next:3000},
+    {name:'Grand Mufti',xp:3000,next:Infinity}
+];
+
+const THEMES = [
+    {id:'dark',label:'Dark',bg:'#000',fg:'#fff'},
+    {id:'light',label:'Light',bg:'#fff',fg:'#111'},
+    {id:'sepia',label:'Sepia',bg:'#f5e8c8',fg:'#3a2a1a'},
+    {id:'midnight',label:'Midnight',bg:'#020617',fg:'#f8fafc'},
+    {id:'forest',label:'Forest',bg:'#022c22',fg:'#ecfdf5'},
+    {id:'oled',label:'OLED',bg:'#000',fg:'#fff'},
+    {id:'crimson',label:'Crimson',bg:'#22030d',fg:'#fff1f2'},
+    {id:'ocean',label:'Ocean',bg:'#041c2c',fg:'#f0f9ff'},
+    {id:'sunset',label:'Sunset',bg:'#2a0a03',fg:'#fff7ed'},
+    {id:'amethyst',label:'Amethyst',bg:'#17052e',fg:'#faf5ff'},
+    {id:'gray',label:'Gray',bg:'#18181b',fg:'#e4e4e7'}
+];
+
+const WALLPAPERS = [
+    {id:'wp-islamic-blue',label:'Islamic Blue'},
+    {id:'wp-islamic-gold',label:'Islamic Gold'},
+    {id:'wp-geometric',label:'Geometric'},
+    {id:'wp-aurora',label:'Aurora'},
+    {id:'wp-monterey',label:'Monterey'},
+    {id:'wp-solid',label:'Solid'}
+];
+
+const EN_QUOTES = ["Focus determines reality.", "Discipline equals freedom.", "Small steps, great heights.", "إِنَّ مَعَ الْعُسْرِ يُسْرًا", "Seek knowledge from cradle to grave."];
+const UR_QUOTES = ["نظم و ضبط ہی آزادی ہے۔", "چھوٹی بہتری کامیابی کی کنجی ہے۔", "علم کی تلاش ہر مسلمان پر فرض ہے۔"];
+
+const todayStr = new Date().toISOString().split('T')[0];
+
+const DEFAULT_STATE = {
+    settings: { theme:'dark', language:'en', focusTime:25, breakTime:5, soundTap:true, soundTick:true, autoFlow:false, ambient:'off', dailyGoal:120, wallpaper:'wp-islamic-blue' },
+    examData: { name:'Finals', date:'' },
+    scratchpad: '', calliText: '', calliSettings: { font:'nastaliq', color:'#1a1a2e', paper:'parchment', fontSize:24, lineHeight:2.5, letterSpacing:0, calliMode:false, dir:'rtl' },
+    subjects: SADESA_SUBJECTS,
+    stats: { totalMins:0, completedTasks:0, streak:0, lastDate:todayStr, sessionsToday:0, xp:0, todayMins:0 },
+    history: {}
+};
+
+let state;
+try { state = JSON.parse(localStorage.getItem('SVZ_Pro_v1')) || DEFAULT_STATE; }
+catch(e) { state = DEFAULT_STATE; }
+
+// Safety checks / migrations
+if(!state.subjects || !state.subjects.length) state.subjects = SADESA_SUBJECTS;
+if(!state.settings) state.settings = DEFAULT_STATE.settings;
+if(!state.stats) state.stats = DEFAULT_STATE.stats;
+if(!state.history) state.history = {};
+if(state.history[todayStr] === undefined) state.history[todayStr] = 0;
+if(!state.calliSettings) state.calliSettings = DEFAULT_STATE.calliSettings;
+if(!state.calliText) state.calliText = '';
+state.subjects.forEach(s => {
+    if(!s.flashcards) s.flashcards = [];
+    if(s.notes === undefined) s.notes = '';
+    if(s.lastStudied === undefined) s.lastStudied = null;
+});
+if(state.stats.lastDate !== todayStr) {
+    if(state.stats.lastDate) {
+        const prev = new Date(state.stats.lastDate), curr = new Date(todayStr);
+        const diff = Math.floor((curr - prev) / 86400000);
+        if(diff > 1) state.stats.streak = 0;
+    }
+    state.stats.lastDate = todayStr; state.stats.sessionsToday = 0; state.stats.todayMins = 0;
+}
+
+function save() { try { localStorage.setItem('SVZ_Pro_v1', JSON.stringify(state)); } catch(e) {} }
+
+// Auto-save scratchpad & calli
+let scratchTimer, calliTimer;
+document.addEventListener('DOMContentLoaded', () => {
+    const sp = document.getElementById('scratchpad');
+    if(sp) { sp.value = state.scratchpad; sp.addEventListener('input', () => { clearTimeout(scratchTimer); scratchTimer = setTimeout(() => { state.scratchpad = sp.value; save(); }, 800); }); }
+
+    const cp = document.getElementById('calli-preview');
+    if(cp) {
+        cp.value = state.calliText;
+        cp.addEventListener('input', () => {
+            clearTimeout(calliTimer);
+            calliTimer = setTimeout(() => { state.calliText = cp.value; save(); }, 800);
+            document.getElementById('char-count').textContent = cp.value.length + ' chars';
+        });
+        document.getElementById('char-count').textContent = (state.calliText || '').length + ' chars';
+    }
+});
+
+// ================================================================
+// NAV
+// ================================================================
+let currentView = 'dashboard';
+let currentFolderId = null;
+
+function nav(target) {
+    document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+
+    const vs = document.getElementById(`view-${target}`);
+    if(vs) { vs.classList.add('active'); document.getElementById('views-wrapper').scrollTop = 0; }
+    const nb = document.querySelector(`.nav-btn[data-target="${target}"]`);
+    if(nb) nb.classList.add('active');
+
+    const titles = { dashboard:'Dashboard', planner:'Aims Planner', subjects:'Subjects', timer:'Deep Focus', settings:'Settings', calligraphy:'Calligraphy Studio', 'folder-detail':'Subject Detail' };
+    const tt = document.getElementById('topbar-title');
+    if(tt) tt.textContent = titles[target] || target;
+    currentView = target;
+
+    if(target === 'dashboard') SV.renderDashboard();
+    if(target === 'subjects') SV.renderFolders();
+    if(target === 'planner') SV.renderPlanner();
+    if(target === 'calligraphy') SV.calli.init();
+    if(target === 'settings') SV.renderSettings();
+
+    if(window.innerWidth <= 768) {
+        document.getElementById('sidebar-container').classList.remove('open');
+        document.getElementById('overlay').classList.remove('open');
+    }
+}
+
+// ================================================================
+// CALC RANK
+// ================================================================
+function calcRank() {
+    const xp = state.stats.xp;
+    let rank = RANKS[0];
+    for(let r of RANKS) { if(xp >= r.xp) rank = r; }
+    return rank;
+}
+
+function getRankPct() {
+    const xp = state.stats.xp, rank = calcRank();
+    const idx = RANKS.indexOf(rank);
+    const next = RANKS[idx+1];
+    if(!next) return 100;
+    return Math.min(100, ((xp - rank.xp) / (next.xp - rank.xp)) * 100);
+}
+
+// ================================================================
+// MAIN SV OBJECT
+// ================================================================
+const SV = {
+
+    // ----------- SIDEBAR TOGGLE -----------
+    toggleSidebar() {
+        const sb = document.getElementById('sidebar-container');
+        const ov = document.getElementById('overlay');
+        if(window.innerWidth <= 768) {
+            sb.classList.toggle('open'); ov.classList.toggle('open');
+        } else {
+            sb.classList.toggle('closed');
+        }
+    },
+
+    toggleLang() {
+        state.settings.language = state.settings.language === 'en' ? 'ur' : 'en';
+        const isUrdu = state.settings.language === 'ur';
+        document.documentElement.lang = isUrdu ? 'ur' : 'en';
+        document.documentElement.dir = isUrdu ? 'rtl' : 'ltr';
+        document.getElementById('tb-lang').textContent = isUrdu ? 'UR' : 'EN';
+        document.getElementById('back-icon').className = isUrdu ? 'fas fa-arrow-right' : 'fas fa-arrow-left';
+        save(); SV.renderAll();
+    },
+
+    setAmbient(type) {
+        state.settings.ambient = type; save();
+        playAmbient(type);
+    },
+
+    setState(key, val) {
+        state.settings[key] = val; save();
+        if(key === 'theme') SV.applyTheme(val);
+        if(key === 'focusTime') { if(!isRunning) { timeLeft = val * 60; SV.updateTimer(); } }
+        if(key === 'breakTime') {}
+    },
+
+    setExam() {
+        state.examData.name = document.getElementById('exam-name').value;
+        state.examData.date = document.getElementById('exam-date').value;
+        save(); SV.updateExamCounter();
+    },
+
+    updateExamCounter() {
+        const nd = document.getElementById('exam-name-disp');
+        const dd = document.getElementById('exam-days');
+        if(!nd || !dd) return;
+        if(state.examData.date) {
+            const diff = Math.ceil((new Date(state.examData.date) - new Date()) / 86400000);
+            nd.textContent = state.examData.name || 'Exam';
+            dd.textContent = diff >= 0 ? diff : 'Done';
+        } else { dd.textContent = '--'; nd.textContent = state.examData.name || 'Exam'; }
+    },
+
+    applyTheme(themeId) {
+        document.documentElement.setAttribute('data-theme', themeId);
+        state.settings.theme = themeId;
+        save();
+        // Update theme grid selection
+        document.querySelectorAll('.theme-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.theme === themeId);
+        });
+    },
+
+    applyWallpaper(wpId) {
+        const body = document.getElementById('body-bg') || document.body;
+        WALLPAPERS.forEach(wp => body.classList.remove(wp.id));
+        body.classList.add(wpId);
+        state.settings.wallpaper = wpId; save();
+        document.querySelectorAll('.wp-btn').forEach(b => b.classList.toggle('active', b.dataset.wp === wpId));
+    },
+
+    // ----------- DASHBOARD -----------
+    renderDashboard() {
+        // Greeting & date
+        const h = new Date().getHours(), ur = state.settings.language === 'ur';
+        const greet = h<12 ? (ur?'صبح بخیر':'Good Morning') : h<18 ? (ur?'دوپہر بخیر':'Good Afternoon') : (ur?'شام بخیر':'Good Evening');
+        const tbg = document.getElementById('tb-greeting'); if(tbg) tbg.textContent = greet;
+        const tbd = document.getElementById('tb-date'); if(tbd) tbd.textContent = new Date().toLocaleDateString(ur?'ur-PK':'en-US', {weekday:'short', month:'short', day:'numeric'});
+
+        // Stats
+        const tm = state.stats.totalMins;
+        const sh = document.getElementById('stat-time'); if(sh) sh.textContent = `${Math.floor(tm/60)}h ${tm%60}m`;
+        const st = document.getElementById('stat-tasks'); if(st) st.textContent = state.stats.completedTasks;
+        const ss = document.getElementById('stat-streak'); if(ss) ss.textContent = state.stats.streak;
+
+        // Rank
+        const rank = calcRank(), pct = getRankPct();
+        ['rank-disp','sb-rank'].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = rank.name; });
+        ['xp-bar','sb-xp-bar'].forEach(id => { const el = document.getElementById(id); if(el) el.style.width = pct+'%'; });
+        const xd = document.getElementById('xp-disp'); if(xd) xd.textContent = state.stats.xp;
+        const xn = document.getElementById('xp-next'); if(xn) xn.textContent = rank.next === Infinity ? '∞' : rank.next;
+        const sxp = document.getElementById('sb-xp'); if(sxp) sxp.textContent = state.stats.xp;
+
+        // Daily goal
+        const todayMins = state.stats.todayMins, goal = state.settings.dailyGoal;
+        const gpct = Math.min(100, (todayMins/goal)*100);
+        const gbar = document.getElementById('goal-bar'); if(gbar) gbar.style.width = gpct+'%';
+        const gpt = document.getElementById('goal-prog-txt'); if(gpt) gpt.textContent = todayMins;
+        const gtt = document.getElementById('goal-target-txt'); if(gtt) gtt.textContent = goal;
+        const gm = document.getElementById('goal-motivate');
+        if(gm) {
+            if(gpct >= 100) gm.textContent = ur ? 'ماشاءاللہ! ہدف مکمل! 🎉' : 'MashaAllah! Goal Reached! 🎉';
+            else if(gpct >= 50) gm.textContent = ur ? 'آدھا ہو گیا! جاری رہیں!' : "Halfway there! Keep going!";
+            else if(todayMins > 0) gm.textContent = ur ? 'اچھا آغاز!' : 'Good start!';
+            else gm.textContent = ur ? 'شروع کریں!' : "Let's begin!";
+        }
+
+        // Exam
+        this.updateExamCounter();
+
+        // Quote
+        const dq = document.getElementById('dash-quote');
+        if(dq && !dq.dataset.set) { dq.dataset.set = '1'; this.newQuote(); }
+
+        // Chart
+        const chart = document.getElementById('activity-chart');
+        if(chart) {
+            let max = 1, days = [];
+            for(let i=6; i>=0; i--) {
+                const d = new Date(); d.setDate(d.getDate()-i);
+                const m = state.history[d.toISOString().split('T')[0]] || 0;
+                if(m > max) max = m;
+                days.push({ day: d.toLocaleDateString(ur?'ur-PK':'en-US',{weekday:'short'}), m });
+            }
+            chart.innerHTML = days.map((x,i) => `
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;">
+                    ${x.m > 0 ? `<div style="position:absolute;top:-22px;font-size:0.6rem;font-weight:800;color:var(--txt-m);opacity:0;">${x.m}m</div>` : ''}
+                    <div class="chart-bar" style="height:${x.m===0?4:(x.m/max)*100}%;${i===6?'box-shadow:0 0 12px var(--accent-glow);':''}" title="${x.m} minutes"></div>
+                    <span style="font-size:0.6rem;font-weight:800;color:var(--txt-m);margin-top:0.3rem;">${x.day}</span>
+                </div>`).join('');
+        }
+
+        // Quick aims
+        const qa = document.getElementById('quick-aims');
+        if(qa) {
+            const pending = state.subjects.flatMap(s => s.tasks.filter(t => !t.completed).map(t => ({...t, subId:s.id, subName:s.name, subColor:s.color}))).slice(0,4);
+            qa.innerHTML = pending.length ? pending.map(t => `
+                <div style="display:flex;align-items:center;gap:0.6rem;padding:0.5rem 0;border-bottom:1px solid var(--bdr);">
+                    <input type="checkbox" onchange="SV.toggleAim('${t.subId}','${t.id}')" style="accent-color:var(--accent);width:15px;height:15px;cursor:pointer;flex-shrink:0;">
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-size:0.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.title}</div>
+                        <div style="font-size:0.6rem;font-weight:800;text-transform:uppercase;color:${t.subColor};">${t.subName}</div>
+                    </div>
+                </div>`).join('') : `<p style="color:var(--txt-m);font-size:0.8rem;font-weight:600;">${ur?'تمام مقاصد مکمل ✓':'All aims complete ✓'}</p>`;
+        }
+
+        this.renderSidebarSubjects();
+    },
+
+    newQuote() {
+        const ur = state.settings.language === 'ur';
+        const quotes = ur ? UR_QUOTES : EN_QUOTES;
+        const q = quotes[Math.floor(Math.random()*quotes.length)];
+        const dq = document.getElementById('dash-quote');
+        if(dq) dq.innerHTML = `"${q}" <i class="fas fa-sync-alt" style="font-size:0.6rem;"></i>`;
+    },
+
+    // ----------- SUBJECTS/FOLDERS -----------
+    renderFolders() {
+        const grid = document.getElementById('folders-grid');
+        if(!grid) return;
+        const ur = state.settings.language === 'ur';
+        grid.innerHTML = state.subjects.map(s => {
+            const done = s.tasks.filter(t=>t.completed).length, total = s.tasks.length;
+            const pct = total ? Math.round((done/total)*100) : 0;
+            const ls = s.lastStudied ? new Date(s.lastStudied).toLocaleDateString() : (ur?'کبھی نہیں':'Never');
+            return `
+            <div onclick="SV.openFolder('${s.id}')" class="glass-card" style="cursor:pointer;padding:1.75rem;transition:all 0.3s;border-left:4px solid ${s.color};position:relative;overflow:hidden;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+                <div style="position:absolute;top:-10px;right:-10px;width:70px;height:70px;border-radius:50%;background:${s.color};opacity:0.08;"></div>
+                <h3 style="font-size:1.05rem;font-weight:900;margin-bottom:0.4rem;">${s.name}</h3>
+                ${s.book ? `<p style="font-size:0.7rem;color:var(--txt-m);font-weight:600;margin-bottom:0.75rem;">${s.book}</p>` : ''}
+                <p style="font-size:0.6rem;color:var(--txt-m);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.75rem;">${ur?'آخری بار':'Last:'} ${ls}</p>
+                <div style="display:flex;justify-content:space-between;font-size:0.7rem;font-weight:800;margin-bottom:0.3rem;">
+                    <span>${pct}% ${ur?'مکمل':'complete'}</span>
+                    <span style="color:${s.color};">${done}/${total}</span>
+                </div>
+                <div style="height:5px;background:var(--bdr);border-radius:10px;overflow:hidden;">
+                    <div style="height:100%;border-radius:10px;background:${s.color};width:${pct}%;transition:width 1s ease;"></div>
+                </div>
+            </div>`;
+        }).join('');
+    },
+
+    renderSidebarSubjects() {
+        const el = document.getElementById('sb-subjects');
+        if(!el) return;
+        el.innerHTML = state.subjects.map(s => `
+            <button onclick="SV.openFolder('${s.id}')" class="sub-btn">
+                <span style="width:7px;height:7px;border-radius:50%;background:${s.color};flex-shrink:0;"></span>
+                <span class="truncate">${s.name}</span>
+            </button>`).join('');
+    },
+
+    openFolder(id, resetTab=true) {
+        currentFolderId = id;
+        const s = state.subjects.find(x => x.id === id);
+        if(!s) return;
+        s.lastStudied = new Date().toISOString(); save();
+
+        const ft = document.getElementById('folder-title'); if(ft) ft.textContent = s.name;
+        const fh = document.getElementById('folder-header'); if(fh) fh.style.borderTopColor = s.color;
+        const fm = document.getElementById('folder-meta');
+        if(fm) {
+            if(s.book) {
+                document.getElementById('folder-book').textContent = s.book;
+                document.getElementById('folder-syllabus').textContent = s.syllabus || '---';
+                fm.style.display = 'block';
+            } else { fm.style.display = 'none'; }
+        }
+        const done = s.tasks.filter(t=>t.completed).length, total = s.tasks.length;
+        const fp = document.getElementById('folder-prog'); if(fp) fp.style.width = (total ? (done/total)*100 : 0)+'%';
+
+        const fn = document.getElementById('folder-notes'); if(fn) { fn.value = s.notes || ''; fn.dataset.fid = id; }
+        this.renderFolderAims();
+        this.renderFlashcards();
+        if(resetTab) this.switchTab('aims');
+        nav('folder-detail');
+    },
+
+    renderFolderAims() {
+        const s = state.subjects.find(x => x.id === currentFolderId);
+        const el = document.getElementById('folder-aims');
+        if(!el || !s) return;
+        const ur = state.settings.language === 'ur';
+        el.innerHTML = s.tasks.length ? s.tasks.map(t => `
+            <div style="display:flex;align-items:center;gap:0.75rem;padding:0.875rem 1rem;border-radius:1rem;background:var(--card);border:1px solid var(--bdr);transition:opacity 0.2s;${t.completed?'opacity:0.5;':''}" id="aim-${t.id}">
+                <input type="checkbox" ${t.completed?'checked':''} onchange="SV.toggleAim('${s.id}','${t.id}')" style="accent-color:var(--accent);width:18px;height:18px;cursor:pointer;flex-shrink:0;">
+                <span style="flex:1;font-weight:${t.completed?'600':'700'};font-size:0.95rem;${t.completed?'text-decoration:line-through;color:var(--txt-m);':''}">${t.title}</span>
+                <button onclick="SV.deleteAim('${s.id}','${t.id}')" style="background:none;border:none;color:var(--txt-m);cursor:pointer;opacity:0.4;transition:0.2s;padding:0.25rem;" onmouseover="this.style.opacity='1';this.style.color='#ef4444'" onmouseout="this.style.opacity='0.4';this.style.color='var(--txt-m)'"><i class="fas fa-times"></i></button>
+            </div>`).join('') : `<p style="color:var(--txt-m);font-size:0.85rem;font-weight:600;padding:0.5rem 0;">${ur?'ابھی تک کوئی مقصد نہیں۔ اوپر سے شامل کریں!':'No aims yet. Add one above!'}</p>`;
+    },
+
+    addAim() {
+        const inp = document.getElementById('aim-input');
+        const val = inp.value.trim();
+        if(!val || !currentFolderId) return;
+        const s = state.subjects.find(x => x.id === currentFolderId);
+        s.tasks.push({ id: Date.now().toString(), title: val, completed: false });
+        inp.value = '';
+        save(); this.renderFolderAims(); playSound('tap', state.settings);
+        showToast(state.settings.language === 'ur' ? 'مقصد شامل ہو گیا!' : 'Aim added!');
+    },
+
+    deleteAim(sId, tId) {
+        const s = state.subjects.find(x => x.id === sId);
+        s.tasks = s.tasks.filter(t => t.id !== tId);
+        save(); this.renderFolderAims(); this.renderDashboard();
+    },
+
+    toggleAim(sId, tId) {
+        const s = state.subjects.find(x => x.id === sId);
+        const t = s.tasks.find(x => x.id === tId);
+        t.completed = !t.completed;
+        if(t.completed) { state.stats.completedTasks++; state.stats.xp += 20; showToast(state.settings.language==='ur'?'بہت خوب! (+20 XP)':'Aim complete! (+20 XP)'); }
+        else { state.stats.completedTasks--; state.stats.xp = Math.max(0, state.stats.xp-20); }
+        save(); this.renderFolderAims(); this.renderDashboard(); this.renderPlanner();
+    },
+
+    switchTab(name) {
+        ['aims','notes','flashcards'].forEach(t => {
+            const c = document.getElementById(`tab-${t}-content`); if(c) c.classList.add('hidden');
+            const b = document.getElementById(`tab-${t}`);
+            if(b) { b.style.background = 'transparent'; b.style.color = 'var(--txt-m)'; }
+        });
+        const ac = document.getElementById(`tab-${name}-content`); if(ac) ac.classList.remove('hidden');
+        const ab = document.getElementById(`tab-${name}`);
+        if(ab) { ab.style.background = 'var(--accent)'; ab.style.color = 'white'; }
+
+        if(name === 'notes') {
+            const fn = document.getElementById('folder-notes');
+            const s = state.subjects.find(x => x.id === currentFolderId);
+            if(fn && s) {
+                fn.value = s.notes || '';
+                fn.oninput = () => { s.notes = fn.value; clearTimeout(fn._t); fn._t = setTimeout(save, 800); };
+            }
+        }
+    },
+
+    togglePaperMode() {
+        const el = document.getElementById('folder-notes');
+        if(el) { el.classList.toggle('paper-mode'); showToast(state.settings.language==='ur'?'اسائنمنٹ موڈ':'Assignment Mode'); }
+    },
+
+    createFolder() {
+        const n = document.getElementById('sub-name').value.trim();
+        if(!n) return;
+        const colors = ['#3b82f6','#10b981','#8b5cf6','#f59e0b','#ec4899','#14b8a6'];
+        state.subjects.push({
+            id: Date.now().toString(), name: n,
+            book: document.getElementById('sub-book').value.trim(),
+            syllabus: document.getElementById('sub-syllabus').value.trim(),
+            color: colors[state.subjects.length % colors.length],
+            tasks:[], notes:'', flashcards:[], lastStudied:null
+        });
+        document.getElementById('sub-name').value = '';
+        document.getElementById('sub-book').value = '';
+        document.getElementById('sub-syllabus').value = '';
+        save(); closeModal('modal-subject');
+        this.renderFolders(); this.renderSidebarSubjects(); this.populatePlannerDropdown();
+        showToast(state.settings.language==='ur'?'مضمون بن گیا!':'Subject created!');
+    },
+
+    deleteFolder() {
+        const ur = state.settings.language === 'ur';
+        if(!confirm(ur?'اس مضمون کو حذف کریں؟':'Delete this subject?')) return;
+        state.subjects = state.subjects.filter(s => s.id !== currentFolderId);
+        save(); nav('subjects'); this.renderFolders(); this.renderSidebarSubjects(); this.populatePlannerDropdown();
+    },
+
+    // ----------- FLASHCARDS -----------
+    renderFlashcards() {
+        const s = state.subjects.find(x => x.id === currentFolderId);
+        const grid = document.getElementById('flashcards-grid');
+        if(!grid || !s) return;
+        const ur = state.settings.language === 'ur';
+        grid.innerHTML = s.flashcards.map(f => `
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <button onclick="event.stopPropagation();SV.deleteFlashcard('${f.id}')" style="position:absolute;top:0.75rem;right:0.75rem;background:none;border:none;color:#ef4444;cursor:pointer;opacity:0.5;transition:0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.5'"><i class="fas fa-trash"></i></button>
+                        <p style="font-weight:900;font-size:1.1rem;">${f.front}</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <p style="font-weight:700;font-size:0.95rem;">${f.back}</p>
+                    </div>
+                </div>
+            </div>`).join('') || `<p style="color:var(--txt-m);font-weight:600;font-size:0.85rem;grid-column:1/-1;padding:1rem 0;">${ur?'ابھی کوئی کارڈ نہیں۔':'No flashcards yet.'}</p>`;
+    },
+
+    createFlashcard() {
+        const f = document.getElementById('fc-front').value.trim(), b = document.getElementById('fc-back').value.trim();
+        if(!f || !b) return;
+        state.subjects.find(x => x.id === currentFolderId).flashcards.push({ id: Date.now().toString(), front: f, back: b });
+        document.getElementById('fc-front').value = '';
+        document.getElementById('fc-back').value = '';
+        save(); closeModal('modal-flashcard'); this.renderFlashcards();
+        showToast(state.settings.language==='ur'?'کارڈ بن گیا!':'Card created!');
+    },
+
+    deleteFlashcard(id) {
+        const s = state.subjects.find(x => x.id === currentFolderId);
+        s.flashcards = s.flashcards.filter(f => f.id !== id);
+        save(); this.renderFlashcards();
+    },
+
+    // ----------- PLANNER -----------
+    populatePlannerDropdown() {
+        const sel = document.getElementById('plan-subject');
+        if(!sel) return;
+        const ur = state.settings.language === 'ur';
+        sel.innerHTML = `<option value="" disabled selected>${ur?'مضمون منتخب کریں...':'Select subject...'}</option>` +
+            state.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    },
+
+    renderPlanner() {
+        this.populatePlannerDropdown();
+        const el = document.getElementById('planner-list');
+        if(!el) return;
+        const ur = state.settings.language === 'ur';
+        const all = state.subjects.flatMap(s => s.tasks.filter(t=>!t.completed).map(t=>({...t, subId:s.id, subName:s.name, subColor:s.color})));
+        el.innerHTML = all.length ? all.map(t => `
+            <div style="display:flex;align-items:center;gap:0.75rem;padding:0.875rem 1rem;border-radius:1rem;background:var(--card);border:1px solid var(--bdr);">
+                <input type="checkbox" onchange="SV.toggleAim('${t.subId}','${t.id}')" style="accent-color:var(--accent);width:18px;height:18px;cursor:pointer;flex-shrink:0;">
+                <div style="flex:1;">
+                    <p style="font-weight:700;font-size:0.9rem;">${t.title}</p>
+                    <p style="font-size:0.65rem;font-weight:800;text-transform:uppercase;color:${t.subColor};margin-top:0.15rem;">${t.subName}</p>
+                </div>
+            </div>`).join('') : `<p style="color:var(--txt-m);font-size:0.85rem;font-weight:600;">${ur?'سب مقاصد مکمل ہو گئے ✓':'All aims completed ✓'}</p>`;
+    },
+
+    addAimFromPlanner() {
+        const sId = document.getElementById('plan-subject').value;
+        const title = document.getElementById('plan-aim').value.trim();
+        if(!sId || !title) return;
+        state.subjects.find(s => s.id === sId).tasks.push({ id: Date.now().toString(), title, completed: false });
+        document.getElementById('plan-aim').value = '';
+        save(); this.renderPlanner(); this.renderDashboard();
+        playSound('tap', state.settings);
+        showToast(state.settings.language==='ur'?'مقصد شامل ہو گیا!':'Aim added!');
+    },
+
+    // ----------- TIMER -----------
+    updateTimer() {
+        const m = Math.floor(timeLeft/60).toString().padStart(2,'0');
+        const s = (timeLeft%60).toString().padStart(2,'0');
+        const td = document.getElementById('timer-disp'); if(td) td.textContent = `${m}:${s}`;
+        const mt = document.getElementById('mini-timer'); if(mt) mt.textContent = `${m}:${s}`;
+        const total = (timerMode==='Focus' ? state.settings.focusTime : state.settings.breakTime)*60;
+        const ring = document.getElementById('timer-ring');
+        if(ring) ring.style.strokeDashoffset = 296 - ((total-timeLeft)/total)*296;
+    },
+
+    startTimer() {
+        if(isRunning) return;
+        isRunning = true;
+        if(!audioCtx) { try { audioCtx = new (window.AudioContext||window.webkitAudioContext)(); } catch(e) {} }
+        if(state.settings.ambient !== 'off') playAmbient(state.settings.ambient);
+        const wrap = document.getElementById('timer-wrap'); if(wrap) wrap.classList.add('timer-breathing');
+        const lbl = document.getElementById('timer-lbl'); if(lbl) lbl.style.color = timerMode==='Break'?'#10b981':'var(--accent)';
+        timerInterval = setInterval(() => {
+            if(timeLeft > 0) {
+                timeLeft--; SV.updateTimer();
+                if(state.settings.soundTick) playSound('tick', state.settings);
+            } else { SV.skipPhase(); }
+        }, 1000);
+    },
+
+    pauseTimer() {
+        isRunning = false; clearInterval(timerInterval); stopAmbient();
+        const wrap = document.getElementById('timer-wrap'); if(wrap) wrap.classList.remove('timer-breathing');
+    },
+
+    resetTimer() {
+        SV.pauseTimer(); timerMode = 'Focus'; timeLeft = state.settings.focusTime*60;
+        SV.updateTimer();
+        const lbl = document.getElementById('timer-lbl'); if(lbl) { lbl.textContent = 'FOCUS'; lbl.style.color = 'var(--accent)'; }
+    },
+
+    skipPhase() {
+        SV.pauseTimer(); playSound('end', state.settings);
+        if(timerMode === 'Focus') {
+            state.stats.totalMins += state.settings.focusTime;
+            state.history[todayStr] = (state.history[todayStr]||0) + state.settings.focusTime;
+            state.stats.sessionsToday++; state.stats.todayMins += state.settings.focusTime;
+            state.stats.xp += 50; timerMode = 'Break'; timeLeft = state.settings.breakTime*60;
+            showToast(state.settings.language==='ur'?'سیشن مکمل! (+50 XP) 🎉':'Focus complete! (+50 XP) 🎉');
+            const lbl = document.getElementById('timer-lbl'); if(lbl) { lbl.textContent = 'BREAK'; lbl.style.color = '#10b981'; }
+        } else {
+            timerMode = 'Focus'; timeLeft = state.settings.focusTime*60;
+            const lbl = document.getElementById('timer-lbl'); if(lbl) { lbl.textContent = 'FOCUS'; lbl.style.color = 'var(--accent)'; }
+        }
+        const sc = document.getElementById('session-ct'); if(sc) sc.textContent = `🍅 ${state.stats.sessionsToday}`;
+        save(); SV.updateTimer(); SV.renderDashboard();
+        if(state.settings.autoFlow) setTimeout(() => SV.startTimer(), 2000);
+    },
+
+    applyPreset(focus, brk) {
+        SV.pauseTimer(); state.settings.focusTime = focus; state.settings.breakTime = brk;
+        timerMode = 'Focus'; timeLeft = focus*60; save(); SV.updateTimer();
+        const fi = document.getElementById('focus-time'); if(fi) fi.value = focus;
+        const bi = document.getElementById('break-time'); if(bi) bi.value = brk;
+    },
+
+    toggleZen() {
+        if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+        else document.exitFullscreen();
+    },
+
+    // ----------- SETTINGS RENDERING -----------
+    renderSettings() {
+        const tg = document.getElementById('theme-grid');
+        if(tg) tg.innerHTML = THEMES.map(t => `
+            <div class="theme-btn ${state.settings.theme===t.id?'active':''}" data-theme="${t.id}"
+                style="background:${t.bg};color:${t.fg};"
+                onclick="SV.applyTheme('${t.id}')">${t.label}</div>`).join('');
+
+        const wg = document.getElementById('wp-grid');
+        if(wg) wg.innerHTML = WALLPAPERS.map(w => {
+            const style = w.id==='wp-islamic-blue'?'background:linear-gradient(135deg,#0f172a,#1e3a5f);' : w.id==='wp-islamic-gold'?'background:linear-gradient(135deg,#1a1200,#4a3200);' : w.id==='wp-geometric'?'background:linear-gradient(135deg,#0a0a1a,#1a1a3a);' : w.id==='wp-aurora'?'background:linear-gradient(135deg,#0d4f3c,#1a2d5a);' : w.id==='wp-monterey'?'background:linear-gradient(135deg,#3b1f5e,#1a3a5c);' : 'background:var(--bg2);color:var(--txt);';
+            return `<div class="wp-btn ${state.settings.wallpaper===w.id?'active':''}" data-wp="${w.id}" style="${style}" onclick="SV.applyWallpaper('${w.id}')">${w.label}</div>`;
+        }).join('');
+
+        // Sync controls
+        const ft = document.getElementById('focus-time'); if(ft) ft.value = state.settings.focusTime;
+        const bt = document.getElementById('break-time'); if(bt) bt.value = state.settings.breakTime;
+        const st = document.getElementById('snd-tap'); if(st) st.checked = state.settings.soundTap;
+        const sk = document.getElementById('snd-tick'); if(sk) sk.checked = state.settings.soundTick;
+        const af = document.getElementById('auto-flow'); if(af) af.checked = state.settings.autoFlow;
+        const en = document.getElementById('exam-name'); if(en) en.value = state.examData.name || '';
+        const ed = document.getElementById('exam-date'); if(ed) ed.value = state.examData.date || '';
+        const dg = document.getElementById('daily-goal-sl'); if(dg) { dg.value = state.settings.dailyGoal; document.getElementById('daily-goal-val').textContent = state.settings.dailyGoal + ' min'; }
+        const sa = document.getElementById('sb-ambient'); if(sa) sa.value = state.settings.ambient;
+    },
+
+    // ----------- DATA MANAGEMENT -----------
+    exportData() {
+        const a = document.createElement('a');
+        a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(state, null, 2));
+        a.download = `StudyVault_Backup_${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        showToast(state.settings.language==='ur'?'بیک اپ ڈاؤنلوڈ ہو گیا!':'Backup exported!');
+    },
+
+    importData(e) {
+        const r = new FileReader();
+        r.onload = ev => {
+            try {
+                const imp = JSON.parse(ev.target.result);
+                if(imp && imp.subjects) { localStorage.setItem('SVZ_Pro_v1', JSON.stringify(imp)); location.reload(); }
+                else alert('Invalid backup file.');
+            } catch { alert('Error reading file.'); }
+        };
+        r.readAsText(e.target.files[0]);
+    },
+
+    clearData() {
+        const ur = state.settings.language === 'ur';
+        if(!confirm(ur?'تمام ڈیٹا حذف ہو جائے گا۔ کیا آپ یقین کرتے ہیں؟':'Factory reset? All data will be lost.')) return;
+        localStorage.clear(); location.reload();
+    },
+
+    renderAll() {
+        SV.renderDashboard();
+        SV.renderFolders();
+        SV.renderPlanner();
+        SV.renderSidebarSubjects();
+    },
+
+    // ----------- CALLIGRAPHY STUDIO -----------
+    calli: {
+        init() {
+            const cs = state.calliSettings;
+            const cp = document.getElementById('calli-preview');
+            if(!cp) return;
+
+            // Apply saved settings
+            this.applyFont(cs.font);
+            this.applyPaper(cs.paper);
+            cp.style.color = cs.color;
+            cp.style.fontSize = cs.fontSize + 'px';
+            cp.style.lineHeight = cs.lineHeight;
+            cp.style.letterSpacing = cs.letterSpacing + 'em';
+            cp.dir = cs.dir;
+            cp.value = state.calliText || '';
+
+            // Sync sliders
+            const fss = document.getElementById('font-size-sl'); if(fss) { fss.value = cs.fontSize; document.getElementById('fs-val').textContent = cs.fontSize + 'px'; }
+            const lhs = document.getElementById('line-height-sl'); if(lhs) { lhs.value = cs.lineHeight; document.getElementById('lh-val').textContent = cs.lineHeight; }
+            const lss = document.getElementById('letter-spacing-sl'); if(lss) { lss.value = cs.letterSpacing; document.getElementById('ls-val').textContent = cs.letterSpacing + 'em'; }
+
+            const dtb = document.getElementById('dir-btn-txt');
+            if(dtb) dtb.textContent = cs.dir === 'rtl' ? 'LTR' : 'RTL';
+
+            // Activate correct font button
+            ['nastaliq','scheherazade','amiri','inter'].forEach(f => {
+                const b = document.getElementById(`fn-${f}`); if(b) b.classList.toggle('active', f === cs.font);
+            });
+
+            // Activate correct paper button
+            ['plain','lined','parchment','grid'].forEach(p => {
+                const b = document.getElementById(`paper-${p}`); if(b) b.classList.toggle('active', p === cs.paper);
+            });
+
+            // Activate correct color swatch
+            document.querySelectorAll('.color-swatch').forEach(s => {
+                s.classList.toggle('active', s.dataset.color === cs.color);
+            });
+
+            document.getElementById('char-count').textContent = (state.calliText||'').length + ' chars';
+        },
+
+        applyFont(font) {
+            const cp = document.getElementById('calli-preview'); if(!cp) return;
+            cp.className = cp.className.replace(/font-\w+/g, '');
+            const fontMap = { nastaliq:'font-nastaliq', scheherazade:'font-scheherazade', amiri:'font-amiri', inter:'font-inter' };
+            if(fontMap[font]) cp.classList.add(fontMap[font]);
+            // Re-apply paper class
+            const papers = ['paper-plain','paper-lined','paper-parchment','paper-grid'];
+            papers.forEach(p => { if(!cp.classList.contains(p)) {} }); // keep paper classes
+        },
+
+        setFont(font) {
+            state.calliSettings.font = font; save();
+            ['nastaliq','scheherazade','amiri','inter'].forEach(f => {
+                const b = document.getElementById(`fn-${f}`); if(b) b.classList.toggle('active', f === font);
+            });
+            this.applyFont(font);
+        },
+
+        applyPaper(paper) {
+            const cp = document.getElementById('calli-preview'); if(!cp) return;
+            cp.classList.remove('paper-lined','paper-parchment','paper-grid');
+            cp.style.background = '';
+            if(paper === 'lined') cp.classList.add('paper-lined');
+            else if(paper === 'parchment') cp.classList.add('paper-parchment');
+            else if(paper === 'grid') cp.classList.add('paper-grid');
+        },
+
+        setPaper(paper) {
+            state.calliSettings.paper = paper; save();
+            ['plain','lined','parchment','grid'].forEach(p => {
+                const b = document.getElementById(`paper-${p}`); if(b) b.classList.toggle('active', p === paper);
+            });
+            this.applyPaper(paper);
+        },
+
+        setColor(el) {
+            document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+            const color = el.dataset.color;
+            state.calliSettings.color = color; save();
+            const cp = document.getElementById('calli-preview'); if(cp) cp.style.color = color;
+        },
+
+        setCustomColor(color) {
+            state.calliSettings.color = color; save();
+            document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+            const cp = document.getElementById('calli-preview'); if(cp) cp.style.color = color;
+        },
+
+        setFontSize(val) {
+            const v = +val; state.calliSettings.fontSize = v; save();
+            const cp = document.getElementById('calli-preview'); if(cp) cp.style.fontSize = v+'px';
+            const el = document.getElementById('fs-val'); if(el) el.textContent = v+'px';
+        },
+
+        setLineHeight(val) {
+            const v = +val; state.calliSettings.lineHeight = v; save();
+            const cp = document.getElementById('calli-preview'); if(cp) cp.style.lineHeight = v;
+            const el = document.getElementById('lh-val'); if(el) el.textContent = v;
+        },
+
+        setLetterSpacing(val) {
+            const v = +val; state.calliSettings.letterSpacing = v; save();
+            const cp = document.getElementById('calli-preview'); if(cp) cp.style.letterSpacing = v+'em';
+            const el = document.getElementById('ls-val'); if(el) el.textContent = v+'em';
+        },
+
+        toggleCalliMode() {
+            state.calliSettings.calliMode = !state.calliSettings.calliMode; save();
+            const cp = document.getElementById('calli-preview');
+            if(cp) cp.classList.toggle('calligraphy-mode', state.calliSettings.calliMode);
+            const btn = document.getElementById('calli-mode-btn');
+            if(btn) btn.classList.toggle('active', state.calliSettings.calliMode);
+            showToast(state.calliSettings.calliMode ? 'Calligraphy Mode ON ✨' : 'Calligraphy Mode OFF');
+        },
+
+        toggleDir() {
+            const cs = state.calliSettings;
+            cs.dir = cs.dir === 'rtl' ? 'ltr' : 'rtl';
+            save();
+            const cp = document.getElementById('calli-preview'); if(cp) cp.dir = cs.dir;
+            const dtb = document.getElementById('dir-btn-txt'); if(dtb) dtb.textContent = cs.dir === 'rtl' ? 'LTR' : 'RTL';
+        },
+
+        bold() {
+            const cp = document.getElementById('calli-preview'); if(!cp) return;
+            const cur = window.getComputedStyle(cp).fontWeight;
+            cp.style.fontWeight = (cur === '400' || cur === 'normal') ? '900' : '400';
+        },
+
+        italic() {
+            const cp = document.getElementById('calli-preview'); if(!cp) return;
+            const cur = window.getComputedStyle(cp).fontStyle;
+            cp.style.fontStyle = cur === 'italic' ? 'normal' : 'italic';
+        },
+
+        applyTemplate(type) {
+            const cp = document.getElementById('calli-preview'); if(!cp) return;
+            const sb = document.getElementById('student-banner');
+            const date = new Date().toLocaleDateString('ur-PK');
+
+            if(type === 'bismillah') {
+                this.setFont('nastaliq'); this.setPaper('parchment');
+                cp.value = 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\n\nاَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ';
+                cp.style.textAlign = 'center'; cp.dir = 'rtl';
+                state.calliSettings.dir = 'rtl';
+                showToast('Bismillah template applied 🌙');
+            } else if(type === 'assignment') {
+                this.setFont('nastaliq'); this.setPaper('lined');
+                cp.value = `بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\n\nنام: _______________\nرول نمبر: _______________\nمضمون: _______________\nتاریخ: ${date}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nسوال:\n\nجواب:\n\n`;
+                cp.dir = 'rtl'; state.calliSettings.dir = 'rtl';
+                if(sb) sb.classList.remove('hidden');
+                showToast('Student Mode: MANUU Assignment template ✓');
+            } else if(type === 'letter') {
+                this.setFont('nastaliq'); this.setPaper('plain');
+                cp.value = `بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\n\nبخدمت:\n____________\n____________\n\nموضوع: ________________\n\nمحترم/محترمہ،\n\n السلام علیکم و رحمۃ اللہ و برکاتہ،\n\nگزارش ہے کہ...\n\n\nآپ کا مخلص،\n____________\nتاریخ: ${date}`;
+                cp.dir = 'rtl'; state.calliSettings.dir = 'rtl';
+                showToast('Formal letter template applied ✉️');
+            } else if(type === 'dua') {
+                this.setFont('scheherazade'); this.setPaper('parchment');
+                cp.value = 'رَبِّ زِدۡنِي عِلۡمًا\n\nاللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا';
+                cp.style.textAlign = 'center'; cp.dir = 'rtl'; state.calliSettings.dir = 'rtl';
+                showToast('Dua template applied 🤲');
+            } else if(type === 'clear') {
+                cp.value = '';
+                if(sb) sb.classList.add('hidden');
+            }
+
+            state.calliText = cp.value; save();
+            document.getElementById('char-count').textContent = cp.value.length + ' chars';
+        },
+
+        exportPNG() {
+            const cp = document.getElementById('calli-preview');
+            if(!cp) return;
+            // Use html2canvas approach via blob
+            showToast('Preparing PNG... (Use browser Print > Save as PDF for best results)', 'info-circle');
+            // Create a styled div and render
+            const win = window.open('', '_blank');
+            if(win) {
+                const cs = state.calliSettings;
+                const fontMap = { nastaliq:"'Noto Nastaliq Urdu', serif", scheherazade:"'Scheherazade New', serif", amiri:"'Amiri', serif", inter:"'Inter', sans-serif" };
+                const bg = cs.paper === 'parchment' ? 'linear-gradient(135deg,#fdf6e3,#f5e9c8)' : 'white';
+                win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+                    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Scheherazade+New:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+                    <style>body{margin:40px;font-family:${fontMap[cs.font]};font-size:${cs.fontSize}px;line-height:${cs.lineHeight};letter-spacing:${cs.letterSpacing}em;color:${cs.color};direction:${cs.dir};background:${bg};padding:40px;border-radius:12px;white-space:pre-wrap;}</style>
+                    </head><body>${cp.value.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</body></html>`);
+                win.document.close();
+                setTimeout(() => { win.print(); }, 1000);
+            }
+        },
+
+        exportPDF() {
+            this.exportPNG(); // Same print dialog serves for PDF save
+        }
+    }
+};
+
+// ================================================================
+// TIMER STATE (module-level)
+// ================================================================
+let timerInterval, timeLeft = (state.settings.focusTime||25)*60, timerMode = 'Focus', isRunning = false;
+
+// ================================================================
+// INIT
+// ================================================================
+window.addEventListener('DOMContentLoaded', () => {
+    // Apply saved theme & wallpaper
+    document.documentElement.setAttribute('data-theme', state.settings.theme || 'dark');
+    const body = document.body;
+    WALLPAPERS.forEach(w => body.classList.remove(w.id));
+    body.classList.add(state.settings.wallpaper || 'wp-islamic-blue');
+
+    // Apply language
+    if(state.settings.language === 'ur') {
+        document.documentElement.lang = 'ur';
+        document.documentElement.dir = 'rtl';
+        document.getElementById('tb-lang').textContent = 'UR';
+        const bi = document.getElementById('back-icon'); if(bi) bi.className = 'fas fa-arrow-right';
+    }
+
+    // Sync settings controls
+    const ft = document.getElementById('focus-time'); if(ft) ft.value = state.settings.focusTime;
+    const bt2 = document.getElementById('break-time'); if(bt2) bt2.value = state.settings.breakTime;
+    const af = document.getElementById('auto-flow'); if(af) af.checked = state.settings.autoFlow;
+    const sa = document.getElementById('sb-ambient'); if(sa) sa.value = state.settings.ambient;
+
+    // Dashboard date
+    const tbd = document.getElementById('tb-date');
+    if(tbd) tbd.textContent = new Date().toLocaleDateString(state.settings.language==='ur'?'ur-PK':'en-US', {weekday:'short',month:'short',day:'numeric'});
+
+    // Add md-show class for desktop topbar info
+    const dtd = document.getElementById('tb-datetime');
+    if(dtd && window.innerWidth > 640) dtd.style.display = 'flex';
+
+    // Notes auto-save on folder-notes input
+    const fn = document.getElementById('folder-notes');
+    if(fn) {
+        fn.addEventListener('input', () => {
+            const s = state.subjects.find(x => x.id === currentFolderId);
+            if(s) { s.notes = fn.value; clearTimeout(fn._t); fn._t = setTimeout(save, 800); }
+        });
+    }
+
+    // Timer display
+    timeLeft = state.settings.focusTime*60;
+    SV.updateTimer();
+
+    // Initial renders
+    SV.renderDashboard();
+    SV.renderSidebarSubjects();
+    nav('dashboard');
+
+    // Theme grid in background
+    SV.renderSettings();
+
+    // Exam name input auto-save
+    const en = document.getElementById('exam-name');
+    if(en) en.addEventListener('input', SV.setExam.bind(SV));
+
+    // Exam date auto-update
+    SV.updateExamCounter();
+
+    // Clock update every minute
+    setInterval(() => {
+        const tbd2 = document.getElementById('tb-date');
+        if(tbd2) tbd2.textContent = new Date().toLocaleDateString(state.settings.language==='ur'?'ur-PK':'en-US',{weekday:'short',month:'short',day:'numeric'});
+        const h = new Date().getHours();
+        const ur = state.settings.language === 'ur';
+        const greet = h<12?(ur?'صبح بخیر':'Good Morning'):h<18?(ur?'دوپہر بخیر':'Good Afternoon'):(ur?'شام بخیر':'Good Evening');
+        const tbg = document.getElementById('tb-greeting'); if(tbg) tbg.textContent = greet;
+    }, 60000);
+
+    // Touch target fix for mobile
+    window.addEventListener('resize', () => {
+        if(window.innerWidth > 768) {
+            document.getElementById('sidebar-container').classList.remove('open');
+            document.getElementById('overlay').classList.remove('open');
+        }
+    });
+});
+</script>
+</body>
+</html>
